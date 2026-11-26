@@ -1,0 +1,95 @@
+import { CompanyInfo, ServiceItem } from '../types';
+
+export const COMPANY_DATA: CompanyInfo = {
+  legalName: "Transportes Itineris SpA",
+  commercialName: "Transportes Itineris",
+  rut: "77.804.471-4",
+  address: {
+    street: "Perú 0926",
+    commune: "La Cisterna",
+    city: "Santiago",
+    region: "Región Metropolitana",
+    country: "Chile",
+  },
+  contact: {
+    phoneDisplay: "+56 9 [COMPLETAR TELÉFONO]",
+    phoneRaw: "56900000000",
+    whatsappDisplay: "+56 9 [COMPLETAR WHATSAPP]",
+    whatsappNumber: "56900000000", // Reemplazar con el número real de 9 dígitos chilenos (ej: 56912345678)
+    email: "contacto@transportesitineris.cl",
+  },
+  schedule: {
+    weekdays: "Lunes a Viernes: 08:00 a 19:00 hrs",
+    saturday: "Sábados: 08:30 a 14:00 hrs",
+    emergency24: true,
+  },
+  social: {
+    instagram: "https://instagram.com/transportesitineris",
+    facebook: "https://facebook.com/transportesitineris",
+  },
+  fleet: {
+    brand: "International",
+    model: "9200",
+    year: 2011,
+    engine: "Cummins ISX / Heavy-Duty",
+    capacityTon: "Hasta 28 Toneladas",
+    trailerType: "Rampla plana / Plataforma multipropósito con piñas porta contenedor y cadenas de alta tracción",
+    status: "Operativo con revisión técnica y seguros vigentes",
+    features: [
+      "Plataforma reforzada apta para vigas y estructuras largas",
+      "Seguro de carga para faenas industriales y mineras",
+      "Cinturones de amarre certificados y cadenas grado 70",
+      "Conductor profesional con licencia A5 y exámenes de altura al día"
+    ]
+  }
+};
+
+export const SERVICES: ServiceItem[] = [
+  {
+    id: "estructuras-metalicas",
+    title: "Estructuras Metálicas & Vigas",
+    shortDesc: "Traslado seguro de vigas, celosías, perfiles, galpones desarmados y piezas de maestranza a faena.",
+    fullDesc: "Servicio especializado para talleres metalúrgicos, constructoras y maestranzas. Contamos con amarras certificadas y soporte para perfiles sobredimensionados dentro de norma.",
+    features: [
+      "Amarre técnico con cadenas grado 70 y fajas de alta resistencia",
+      "Coordinación directa con la grúa de carga y descarga",
+      "Puntualidad crítica para no detener cuadrillas de montaje"
+    ],
+    tag: "Especialidad Itineris",
+    iconName: "HardHat"
+  },
+  {
+    id: "contenedores",
+    title: "Transporte de Contenedores",
+    shortDesc: "Movilización de contenedores de 20 y 40 pies desde terminales, bodegas o puertos hacia su destino.",
+    fullDesc: "Traslados eficientes de módulos habitacionales, bodegas marítimas y contenedores de carga seca. Fijación mediante piñas twist-lock reglamentarias.",
+    features: [
+      "Fijación twist-lock reglamentaria de alta seguridad",
+      "Retiro y entrega coordinada en bodegas y parques logísticos",
+      "Disponibilidad para viajes programados e interurbanos"
+    ],
+    tag: "Logística Segura",
+    iconName: "Container"
+  },
+  {
+    id: "cargas-generales",
+    title: "Cargas Generales & Fletes",
+    shortDesc: "Pallets, insumos de construcción, maquinaria liviana, madera y bultos comerciales en volumen.",
+    fullDesc: "Transporte directo punto a punto sin transbordos innecesarios. Su carga viaja protegida y con contacto directo en todo momento con el transportista.",
+    features: [
+      "Trato directo sin intermediarios ni pérdidas de tiempo",
+      "Encarpado impermeable y protección de esquinas",
+      "Facturación inmediata con RUT empresa (77.804.471-4)"
+    ],
+    tag: "Todo Destino",
+    iconName: "Truck"
+  }
+];
+
+export const COVERAGE_REGIONS = [
+  { name: "Región Metropolitana", highlight: "Base central en La Cisterna (Ruta 5 / Vespucio Sur)" },
+  { name: "Valparaíso & Litoral", highlight: "Conexión directa vía Ruta 68 y 78" },
+  { name: "O'Higgins & El Maule", highlight: "Rancagua, San Fernando, Curicó y Talca" },
+  { name: "Norte Chico & Grande", highlight: "Coquimbo, La Serena, Copiapó y Antofagasta" },
+  { name: "Zona Sur", highlight: "Biobío, Ñuble, La Araucanía y Los Lagos" },
+];
