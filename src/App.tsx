@@ -1,4 +1,5 @@
 import React from 'react';
+import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { TrustBar } from './components/TrustBar';
@@ -11,19 +12,21 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 
 export const App: React.FC = () => {
   return (
-    <div className="min-h-screen bg-industrial-950 text-slate-100 flex flex-col selection:bg-amber-accent selection:text-industrial-950">
-      <Navbar />
-      <main className="flex-1">
-        <Hero />
-        <TrustBar />
-        <Services />
-        <Fleet />
-        <Coverage />
-        <QuoteForm />
-      </main>
-      <Footer />
-      <FloatingWhatsApp />
-    </div>
+    <ThemeProvider>
+      <div className="min-h-screen bg-slate-50 dark:bg-industrial-950 text-slate-900 dark:text-slate-100 flex flex-col transition-colors duration-200">
+        <Navbar />
+        <main className="flex-1">
+          <Hero />
+          <TrustBar />
+          <Services />
+          <Fleet />
+          <Coverage />
+          <QuoteForm />
+        </main>
+        <Footer />
+        <FloatingWhatsApp />
+      </div>
+    </ThemeProvider>
   );
 };
 

@@ -29,7 +29,7 @@ export const QuoteForm: React.FC = () => {
   };
 
   return (
-    <section id="cotizador" className="py-24 bg-industrial-950 relative border-t border-industrial-800">
+    <section id="cotizador" className="py-24 dark:bg-industrial-950 bg-slate-50 relative border-t dark:border-industrial-800 border-slate-200 transition-colors duration-200">
       
       {/* Decorative ambient gradient */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-96 bg-amber-accent/5 rounded-full blur-3xl pointer-events-none"></div>
@@ -38,26 +38,26 @@ export const QuoteForm: React.FC = () => {
         
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-industrial-800 text-amber-accent text-xs font-semibold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full dark:bg-industrial-800 bg-amber-500/10 text-amber-600 dark:text-amber-accent text-xs font-semibold">
             <Calculator className="w-4 h-4" />
             <span>COTIZACIÓN INMEDIATA</span>
           </div>
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white">
+          <h2 className="font-heading text-3xl sm:text-4xl font-bold dark:text-white text-slate-900">
             Cotiza tu Transporte en Minutos
           </h2>
-          <p className="text-sm sm:text-base text-slate-300">
+          <p className="text-sm sm:text-base dark:text-slate-300 text-slate-600">
             Ingresa los datos básicos de tu traslado. Al presionar cotizar, se generará el mensaje listo para enviar directamente a nuestro <strong>WhatsApp Business</strong>.
           </p>
         </div>
 
         {/* Card Form */}
-        <div className="rounded-3xl bg-industrial-900 border border-industrial-800 shadow-2xl p-6 sm:p-10 relative">
+        <div className="rounded-3xl dark:bg-industrial-900 bg-white border dark:border-industrial-800 border-slate-200 shadow-2xl p-6 sm:p-10 relative">
           
           <form onSubmit={handleSubmit} className="space-y-6">
             
             {/* Cargo Type Selection Pills */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider dark:text-slate-300 text-slate-700 mb-2">
                 1. ¿Qué tipo de carga necesitas transportar?
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -68,8 +68,8 @@ export const QuoteForm: React.FC = () => {
                     onClick={() => setFormData({ ...formData, cargoType: opt })}
                     className={`px-3.5 py-2.5 rounded-xl text-xs font-medium text-left border transition-all ${
                       formData.cargoType === opt
-                        ? 'bg-amber-accent/20 border-amber-accent text-white font-semibold'
-                        : 'bg-industrial-950 border-industrial-800 text-slate-300 hover:border-industrial-700'
+                        ? 'bg-amber-accent/20 border-amber-accent text-amber-dark dark:text-white font-semibold'
+                        : 'dark:bg-industrial-950 bg-slate-50 dark:border-industrial-800 border-slate-200 dark:text-slate-300 text-slate-700 hover:border-slate-300'
                     }`}
                   >
                     {opt}
@@ -81,7 +81,7 @@ export const QuoteForm: React.FC = () => {
             {/* Name and Origin / Destination */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider dark:text-slate-300 text-slate-700 mb-1.5">
                   Tu Nombre o Empresa
                 </label>
                 <input
@@ -90,12 +90,12 @@ export const QuoteForm: React.FC = () => {
                   placeholder="Ej: Constructora San Cristóbal / Juan Pérez"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-industrial-950 border border-industrial-800 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors"
+                  className="w-full px-4 py-3 rounded-xl dark:bg-industrial-950 bg-slate-50 border dark:border-industrial-800 border-slate-300 dark:text-white text-slate-900 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider dark:text-slate-300 text-slate-700 mb-1.5">
                   Peso o Volumen Estimado
                 </label>
                 <input
@@ -103,7 +103,7 @@ export const QuoteForm: React.FC = () => {
                   placeholder="Ej: 15 Toneladas / 2 Contenedores 20ft"
                   value={formData.estimatedWeight}
                   onChange={(e) => setFormData({ ...formData, estimatedWeight: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-industrial-950 border border-industrial-800 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors"
+                  className="w-full px-4 py-3 rounded-xl dark:bg-industrial-950 bg-slate-50 border dark:border-industrial-800 border-slate-300 dark:text-white text-slate-900 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors"
                 />
               </div>
             </div>
@@ -111,7 +111,7 @@ export const QuoteForm: React.FC = () => {
             {/* Route Points */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider dark:text-slate-300 text-slate-700 mb-1.5">
                   Punto de Retiro / Origen
                 </label>
                 <input
@@ -120,12 +120,12 @@ export const QuoteForm: React.FC = () => {
                   placeholder="Ej: La Cisterna, Santiago / Puerto San Antonio"
                   value={formData.origin}
                   onChange={(e) => setFormData({ ...formData, origin: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-industrial-950 border border-industrial-800 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors"
+                  className="w-full px-4 py-3 rounded-xl dark:bg-industrial-950 bg-slate-50 border dark:border-industrial-800 border-slate-300 dark:text-white text-slate-900 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider dark:text-slate-300 text-slate-700 mb-1.5">
                   Punto de Entrega / Destino
                 </label>
                 <input
@@ -134,14 +134,14 @@ export const QuoteForm: React.FC = () => {
                   placeholder="Ej: Rancagua / Faena Minera Copiapó"
                   value={formData.destination}
                   onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-industrial-950 border border-industrial-800 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors"
+                  className="w-full px-4 py-3 rounded-xl dark:bg-industrial-950 bg-slate-50 border dark:border-industrial-800 border-slate-300 dark:text-white text-slate-900 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors"
                 />
               </div>
             </div>
 
             {/* Additional details */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+              <label className="block text-xs font-semibold uppercase tracking-wider dark:text-slate-300 text-slate-700 mb-1.5">
                 Detalles Adicionales (Fecha deseada, si requiere grúa en faena, dimensiones especiales)
               </label>
               <textarea
@@ -149,12 +149,12 @@ export const QuoteForm: React.FC = () => {
                 placeholder="Indícanos fechas estimadas de retiro, si es viga de más de 12 metros, etc."
                 value={formData.details}
                 onChange={(e) => setFormData({ ...formData, details: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl bg-industrial-950 border border-industrial-800 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors resize-none"
+                className="w-full px-4 py-3 rounded-xl dark:bg-industrial-950 bg-slate-50 border dark:border-industrial-800 border-slate-300 dark:text-white text-slate-900 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors resize-none"
               ></textarea>
             </div>
 
             {/* Urgency option */}
-            <div className="flex items-center gap-6 text-xs text-slate-300">
+            <div className="flex items-center gap-6 text-xs dark:text-slate-300 text-slate-700">
               <span className="font-semibold uppercase tracking-wider">Urgencia:</span>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
@@ -174,7 +174,7 @@ export const QuoteForm: React.FC = () => {
                   onChange={() => setFormData({ ...formData, urgency: 'express' })}
                   className="accent-amber-accent"
                 />
-                <span className="text-amber-accent font-semibold">Urgente / Despacho Inmediato</span>
+                <span className="text-amber-dark dark:text-amber-accent font-semibold">Urgente / Despacho Inmediato</span>
               </label>
             </div>
 
@@ -190,8 +190,8 @@ export const QuoteForm: React.FC = () => {
             </div>
 
             {/* Notice */}
-            <div className="flex items-center justify-center gap-2 text-xs text-slate-400 text-center">
-              <Info className="w-4 h-4 text-slate-500 shrink-0" />
+            <div className="flex items-center justify-center gap-2 text-xs dark:text-slate-400 text-slate-500 text-center">
+              <Info className="w-4 h-4 text-slate-400 shrink-0" />
               <span>Respuesta habitual en menos de 30 minutos en horario laboral. Trato directo con Transportes Itineris SpA.</span>
             </div>
 

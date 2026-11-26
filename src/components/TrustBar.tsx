@@ -27,21 +27,21 @@ export const TrustBar: React.FC = () => {
   ];
 
   return (
-    <section className="border-y border-industrial-800 bg-industrial-900/60 relative">
+    <section className="border-y dark:border-industrial-800 border-slate-200 dark:bg-industrial-900/60 bg-slate-100/90 relative transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {highlights.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <div key={idx} className="flex items-start gap-4 p-3 rounded-xl bg-industrial-950/40 border border-industrial-800/60 hover:border-amber-accent/40 transition-colors">
-                <div className="p-2.5 rounded-lg bg-industrial-800 text-amber-accent shrink-0">
+              <div key={idx} className="flex items-start gap-4 p-3 rounded-xl dark:bg-industrial-950/40 bg-white border dark:border-industrial-800/60 border-slate-200 shadow-sm hover:border-amber-accent/40 transition-colors">
+                <div className="p-2.5 rounded-lg dark:bg-industrial-800 bg-amber-500/10 text-amber-accent shrink-0">
                   <Icon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-heading text-base font-semibold text-white tracking-wide">
+                  <h4 className="font-heading text-base font-semibold dark:text-white text-slate-900 tracking-wide">
                     {item.title}
                   </h4>
-                  <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                  <p className="text-xs dark:text-slate-400 text-slate-600 mt-1 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>

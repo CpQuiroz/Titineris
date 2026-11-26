@@ -5,6 +5,22 @@
     <link rel="icon" type="image/svg+xml" href="/logo-itineris.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
+    <!-- Inline script to prevent theme flash -->
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('itineris-theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+          } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Primary SEO -->
     <title>Transportes Itineris SpA | Fletes y Carga Pesada en Chile</title>
     <meta name="description" content="Transporte de estructuras metálicas, contenedores y carga general en Santiago y todo Chile. Base en La Cisterna. Camión International 9200. Cotiza rápido por WhatsApp." />
@@ -31,7 +47,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-industrial-950 text-slate-100 antialiased selection:bg-amber-accent selection:text-industrial-950">
+  <body class="bg-slate-50 dark:bg-industrial-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-amber-accent selection:text-industrial-950 transition-colors duration-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
