@@ -16,11 +16,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (savedTheme === 'dark' || savedTheme === 'light') {
         return savedTheme;
       }
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-        return 'light';
-      }
     }
-    return 'dark'; // Industrial dark default
+    return 'light'; // Default to bright clean light theme
   });
 
   useEffect(() => {

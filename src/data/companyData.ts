@@ -12,10 +12,10 @@ export const COMPANY_DATA: CompanyInfo = {
     country: "Chile",
   },
   contact: {
-    phoneDisplay: "+56 9 [COMPLETAR TELÉFONO]",
-    phoneRaw: "56900000000",
-    whatsappDisplay: "+56 9 [COMPLETAR WHATSAPP]",
-    whatsappNumber: "56900000000", // Reemplazar con el número real de 9 dígitos chilenos (ej: 56912345678)
+    phoneDisplay: "+56 9 9141 5495",
+    phoneRaw: "56991415495",
+    whatsappDisplay: "+56 9 9141 5495",
+    whatsappNumber: "56991415495",
     email: "contacto@transportesitineris.cl",
   },
   schedule: {
