@@ -6,6 +6,18 @@ export interface ServiceItem {
   features: string[];
   tag: string;
   iconName: string;
+  image?: string;
+}
+
+export interface ClientCase {
+  id: string;
+  name: string;
+  rubro: string;
+  location: string;
+  description: string;
+  testimonial?: string;
+  featured: boolean;
+  tag: string;
 }
 
 export interface FleetSpec {

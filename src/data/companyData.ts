@@ -1,4 +1,4 @@
-import { CompanyInfo, ServiceItem } from '../types';
+import { CompanyInfo, ServiceItem, ClientCase } from '../types';
 
 export const COMPANY_DATA: CompanyInfo = {
   legalName: "Transportes Itineris SpA",
@@ -36,7 +36,7 @@ export const COMPANY_DATA: CompanyInfo = {
     trailerType: "Rampla plana / Plataforma multipropósito con piñas porta contenedor y cadenas de alta tracción",
     status: "Operativo con revisión técnica y seguros vigentes",
     features: [
-      "Plataforma reforzada apta para vigas y estructuras largas",
+      "Plataforma reforzada apta para vigas y estructuras largas de maestranza",
       "Seguro de carga para faenas industriales y mineras",
       "Cinturones de amarre certificados y cadenas grado 70",
       "Conductor profesional con licencia A5 y exámenes de altura al día"
@@ -55,8 +55,9 @@ export const SERVICES: ServiceItem[] = [
       "Coordinación directa con la grúa de carga y descarga",
       "Puntualidad crítica para no detener cuadrillas de montaje"
     ],
-    tag: "Especialidad Itineris",
-    iconName: "HardHat"
+    tag: "Especialidad Maestranzas",
+    iconName: "HardHat",
+    image: "/truck-steel-maestranza.jpg"
   },
   {
     id: "contenedores",
@@ -69,7 +70,8 @@ export const SERVICES: ServiceItem[] = [
       "Disponibilidad para viajes programados e interurbanos"
     ],
     tag: "Logística Segura",
-    iconName: "Container"
+    iconName: "Container",
+    image: "/truck-container-highway.jpg"
   },
   {
     id: "cargas-generales",
@@ -82,7 +84,39 @@ export const SERVICES: ServiceItem[] = [
       "Facturación inmediata con RUT empresa (77.804.471-4)"
     ],
     tag: "Todo Destino",
-    iconName: "Truck"
+    iconName: "Truck",
+    image: "/hero-light.jpg"
+  }
+];
+
+export const CLIENTS: ClientCase[] = [
+  {
+    id: "maestranza-cachapoal",
+    name: "Maestranza Cachapoal",
+    rubro: "Fabricación y Montaje de Estructuras Metálicas",
+    location: "Rancagua / Región de O'Higgins y Santiago",
+    description: "Transporte recurrente de vigas estructurales de gran envergadura, perfiles pesados y celosías soldadas desde talleres de maestranza hacia faenas de montaje industrial y construcción.",
+    testimonial: "La coordinación directa y el cuidado en el amarre de las estructuras nos asegura llegar a faena sin deformaciones ni retrasos con las grúas de montaje.",
+    featured: true,
+    tag: "Cliente Principal • Maestranza"
+  },
+  {
+    id: "empresas-construccion",
+    name: "Empresas Constructoras & Contratistas",
+    rubro: "Edificación y Obras Civiles",
+    location: "Santiago, Litoral y Zona Central",
+    description: "Despacho de materiales de construcción pesados, perfiles de acero, moldajes y módulos habitacionales para inicio y desarrollo de obras.",
+    featured: false,
+    tag: "Sector Construcción"
+  },
+  {
+    id: "importadores-logisticos",
+    name: "Bodegas & Parques Industriales",
+    rubro: "Almacenamiento y Distribución",
+    location: "San Antonio / Valparaíso / San Bernardo",
+    description: "Traslado de contenedores marítimos secos y cargas palletizadas entre puertos, centros de distribución y clientes finales.",
+    featured: false,
+    tag: "Logística de Carga"
   }
 ];
 

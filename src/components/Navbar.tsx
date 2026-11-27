@@ -55,6 +55,9 @@ export const Navbar: React.FC = () => {
             <a href="#flota" className="text-sm font-semibold dark:text-slate-300 text-slate-700 hover:text-blue-900 dark:hover:text-amber-accent transition-colors">
               Nuestra Flota
             </a>
+            <a href="#clientes" className="text-sm font-semibold dark:text-slate-300 text-slate-700 hover:text-blue-900 dark:hover:text-amber-accent transition-colors">
+              Clientes & Maestranza
+            </a>
             <a href="#cobertura" className="text-sm font-semibold dark:text-slate-300 text-slate-700 hover:text-blue-900 dark:hover:text-amber-accent transition-colors">
               Cobertura
             </a>
@@ -137,6 +140,13 @@ export const Navbar: React.FC = () => {
               className="block px-3 py-2 rounded-md text-base font-semibold dark:text-slate-300 text-slate-700 hover:text-slate-950 dark:hover:text-white"
             >
               Nuestra Flota (International 9200)
+            </a>
+            <a
+              href="#clientes"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2 rounded-md text-base font-semibold dark:text-slate-300 text-slate-700 hover:text-slate-950 dark:hover:text-white"
+            >
+              Clientes (Maestranza Cachapoal)
             </a>
             <a
               href="#cobertura"
