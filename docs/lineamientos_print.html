@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lineamientos de Desarrollo EstratosTech</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+      @bottom-right {
+        content: counter(page);
+      }
+    }
+    
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.55;
+      color: #1e293b;
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Cover / Header styling */
+    .header-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+
+    .badge-org {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid #f59e0b;
+      color: #fbbf24;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .header-title {
+      font-size: 20pt;
+      font-weight: 800;
+      margin: 4px 0 6px 0;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+    }
+
+    .header-sub {
+      font-size: 11pt;
+      color: #cbd5e1;
+      margin: 0;
+      font-weight: 400;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 8.5pt;
+      color: #94a3b8;
+    }
+
+    .meta-bar strong {
+      color: #f8fafc;
+    }
+
+    h2 {
+      font-size: 13.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-top: 22px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-top: 16px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 10px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 12px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    /* Cards / Boxes */
+    .pillar-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #1e3a8a;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      page-break-inside: avoid;
+    }
+
+    .pillar-card.accent {
+      border-left-color: #f59e0b;
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+      font-size: 8.5pt;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin: 8px 0 12px 0;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 10px 0;
+      page-break-inside: avoid;
+    }
+
+    .compare-box {
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 9pt;
+    }
+
+    .compare-bad {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 3px solid #ef4444;
+    }
+
+    .compare-good {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 3px solid #22c55e;
+    }
+
+    .compare-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .compare-bad .compare-title { color: #b91c1c; }
+    .compare-good .compare-title { color: #15803d; }
+
+    /* Checklist table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 9pt;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .check-box {
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid #64748b;
+      border-radius: 3px;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Banner -->
+  <div class="header-banner">
+    <div class="badge-org">EstratosTech • Manual de Ingeniería</div>
+    <div class="header-title">Lineamientos y Buenas Prácticas de Desarrollo</div>
+    <div class="header-sub">Estándar de Arquitectura y Construcción: Bitácora / IPAM / Titineris</div>
+    <div class="meta-bar">
+      <div><strong>Versión:</strong> 1.0</div>
+      <div><strong>Estado:</strong> Vigente y Mandatorio</div>
+      <div><strong>Publicación:</strong> Noviembre 2026</div>
+      <div><strong>Objetivo:</strong> Onboarding de Desarrolladores</div>
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <h2>1. Visión y Principios Rectores</h2>
+  <p>
+    En <strong>EstratosTech</strong> construimos aplicaciones y plataformas web bajo una filosofía de ingeniería clara: 
+    <strong>cero fricción en mantención, arquitectura desacoplada, tipado estricto y alto impacto comercial</strong>.
+  </p>
+  <p>
+    Este documento define las reglas que todo nuevo desarrollador debe cumplir al escribir código, diseñar componentes, organizar archivos y enviar cambios al repositorio.
+  </p>
+
+  <!-- Section 2: Los 5 Pilares -->
+  <h2>2. Los 5 Pilares de Desarrollo EstratosTech</h2>
+
+  <!-- Pilar 1 -->
+  <div class="pillar-card">
+    <h3 style="margin-top:0;">Pilar 1: Stack Tecnológico y Arquitectura Modular</h3>
+    <p>
+      Todo proyecto frontend se cimenta sobre <strong>React 18 + TypeScript + Vite + Tailwind CSS + Lucide Icons</strong>.
+    </p>
+    <ul>
+      <li><strong>Arquitectura JAMstack / Static First:</strong> Cero backend dinámico en servidores para sitios de presentación. Salida estática compilada con tiempo de carga sub-segundo en CDN Edge (Vercel / Cloudflare).</li>
+      <li><strong>Desacoplamiento Estricto:</strong> Carpetas obligatorias:
+        <code>src/components/</code> (UI),
+        <code>src/data/</code> (fuente de datos),
+        <code>src/types/</code> (tipado),
+        <code>src/utils/</code> (lógica pura),
+        <code>src/context/</code> (temas y estados globales).
+      </li>
+      <li><strong>Rendimiento:</strong> El bundle resultante debe mantener puntaje de <strong>95-100 en Google PageSpeed</strong>.</li>
+    </ul>
+  </div>
+
+  <!-- Pilar 2 -->
+  <div class="pillar-card accent">
+    <h3 style="margin-top:0;">Pilar 2: Single Source of Truth (SSOT) — Prohibido el Hardcodeo</h3>
+    <p>
+      Ningún componente de la interfaz de usuario debe contener datos comerciales, teléfonos, RUTs, tarifas, nombres de clientes o flota escritos de manera estática en su interior. 
+      <strong>Todo reside centralizado en <code>src/data/companyData.ts</code>.</strong>
+    </p>
+    
+    <div class="comparison">
+      <div class="compare-box compare-bad">
+        <div class="compare-title">❌ Prohibido (Hardcodeo)</div>
+        <code>&lt;a href="tel:56991415495"&gt;Llamar al +56 9 9141 5495&lt;/a&gt;</code>
+        <p style="margin-top:4px; font-size:8pt; color:#7f1d1d;">Si el cliente cambia de teléfono, hay que editar 10 archivos distintos.</p>
+      </div>
+      <div class="compare-box compare-good">
+        <div class="compare-title">✅ Mandatorio (Fuente Central)</div>
+        <code>&lt;a href={`tel:${COMPANY_DATA.contact.phoneRaw}`}&gt;{COMPANY_DATA.contact.phoneDisplay}&lt;/a&gt;</code>
+        <p style="margin-top:4px; font-size:8pt; color:#14532d;">Se actualiza en un solo archivo y todo el sitio cambia automáticamente.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- Pilar 3 -->
+  <div class="pillar-card">
+    <h3 style="margin-top:0;">Pilar 3: Documentación Exhaustiva como Estándar (Docs-First)</h3>
+    <p>
+      Un desarrollo no se considera terminado hasta que su documentación está completa en la carpeta <code>/docs</code> y en el <code>README.md</code> principal:
+    </p>
+    <ul>
+      <li><strong><code>README.md</code>:</strong> Pasos precisos para clonar, instalar dependencias (<code>npm install</code>), ejecutar en local (<code>npm run dev</code>) y compilar (<code>npm run build</code>).</li>
+      <li><strong><code>docs/ARCHITECTURE.md</code>:</strong> Diagramas de flujo (Mermaid), árbol de archivos y decisiones de software.</li>
+      <li><strong><code>docs/DEPLOYMENT.md</code>:</strong> Guía de despliegue continuo (CI/CD en Vercel/GitHub Actions) y delegación DNS (NIC Chile / Cloudflare).</li>
+      <li><strong><code>docs/SEO.md</code>:</strong> Estrategia de posicionamiento local, metadatos OpenGraph y Schema.org (JSON-LD).</li>
+    </ul>
+  </div>
+
+  <!-- Pilar 4 -->
+  <div class="pillar-card accent">
+    <h3 style="margin-top:0;">Pilar 4: Rigor en TypeScript, Calidad de Código y Flujo Git</h3>
+    <ul>
+      <li><strong>Cero Errores de Tipado:</strong> Prohibido usar <code>any</code>. Todas las interfaces residen en <code>src/types/index.ts</code>.</li>
+      <li><strong>Validación Obligatoria Previa:</strong> Antes de enviar cualquier cambio, el desarrollador debe ejecutar <code>npm run build</code> (que corre <code>tsc && vite build</code>). Si hay una variable no usada o un error de tipo, el build fallará.</li>
+      <li><strong>Convención de Commits:</strong> Mensajes atómicos siguiendo el estándar <em>Conventional Commits</em>:
+        <br><code>feat: ...</code> para nuevas funcionalidades.
+        <br><code>fix: ...</code> para correcciones de bugs.
+        <br><code>docs: ...</code> para actualización documental.
+        <br><code>style: ...</code> para mejoras estéticas sin cambio de lógica.
+      </li>
+      <li><strong>Git Hygiene:</strong> Jamás commitear carpetas <code>dist/</code>, <code>node_modules/</code> o archivos de entorno <code>.env</code>.</li>
+    </ul>
+  </div>
+
+  <!-- Pilar 5 -->
+  <div class="pillar-card">
+    <h3 style="margin-top:0;">Pilar 5: Enfoque de Conversión y UX para el Mercado Chileno</h3>
+    <ul>
+      <li><strong>Claridad Inmediata (Impacto en 3 segundos):</strong> El titular del Hero y las tarjetas deben transmitir con total nitidez el giro del negocio. Evitar abstracciones corporativas genéricas.</li>
+      <li><strong>Copywriting en Español Chileno:</strong> Tono directo, formal y cercano (*faena*, *maestranza*, *estructuras*, *RUT empresa*).</li>
+      <li><strong>Conversión Directa a WhatsApp:</strong> Botones y cotizadores con mensajes pre-formateados codificados en URL para facilitar el contacto del cliente desde celulares.</li>
+      <li><strong>Soporte Dual de Tema (Light & Dark Mode):</strong> Diseño luminoso y limpio por defecto, con soporte alterno para modo oscuro industrial y persistencia en <code>localStorage</code> sin parpadeos de carga.</li>
+    </ul>
+  </div>
+
+  <!-- Section 3: Checklist Onboarding -->
+  <h2>3. Checklist de Entrega para el Nuevo Desarrollador</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 35px;">Estado</th>
+        <th>Ítem de Verificación</th>
+        <th>Criterio de Aceptación</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align:center;"><span class="check-box"></span></td>
+        <td><strong>Build de Producción Limpio</strong></td>
+        <td><code>npm run build</code> finaliza con código 0 y 0 advertencias de TypeScript.</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;"><span class="check-box"></span></td>
+        <td><strong>Ausencia de Hardcoding</strong></td>
+        <td>Todos los datos de contacto y negocio se leen desde <code>companyData.ts</code>.</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;"><span class="check-box"></span></td>
+        <td><strong>Prueba Responsive Mobile</strong></td>
+        <td>La web se ve impecable y es 100% usable en pantallas de smartphone (375px+).</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;"><span class="check-box"></span></td>
+        <td><strong>Flujo WhatsApp Operativo</strong></td>
+        <td>Al enviar una cotización se abre WhatsApp con el mensaje estructurado correcto.</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;"><span class="check-box"></span></td>
+        <td><strong>Historial Git Impecable</strong></td>
+        <td>Commits descriptivos con prefijos válidos (<code>feat:</code>, <code>fix:</code>, etc.).</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;"><span class="check-box"></span></td>
+        <td><strong>Actualización Documental</strong></td>
+        <td>Cualquier nueva variable o sección quedó registrada en la suite de <code>/docs</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top: 24px; padding: 12px; background: #e0f2fe; border: 1px solid #bae6fd; border-radius: 6px; font-size: 8.5pt; color: #0369a1; text-align: center;">
+    <strong>EstratosTech SpA</strong> • Estándar de Excelencia e Ingeniería de Software • Santiago de Chile
+  </div>
+
+</body>
+</html>
