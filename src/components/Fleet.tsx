@@ -12,7 +12,7 @@ export const Fleet: React.FC = () => {
       src: '/hero-light.jpg',
       title: 'International 9200 Heavy-Duty',
       category: 'Tractocamión Principal',
-      subtitle: 'Unidad pesada año 2011 con motor Cummins ISX, alta tracción y mantenciones al día.'
+      subtitle: 'Unidad pesada con motor Cummins ISX Heavy-Duty, alta tracción y mantenciones al día.'
     },
     {
       src: '/truck-steel-maestranza.jpg',
@@ -61,7 +61,7 @@ export const Fleet: React.FC = () => {
             <span>NUESTRO EQUIPAMIENTO EN TERRENO</span>
           </div>
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white uppercase tracking-tight">
-            Flota Propia: <span className="text-blue-900 dark:text-amber-accent">{fleet.brand} {fleet.model}</span> ({fleet.year})
+            Flota Propia: <span className="text-blue-900 dark:text-amber-accent">{fleet.brand} {fleet.model}</span> Heavy-Duty
           </h2>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             Unidad pesada con mantenciones preventivas rigurosas, rampla plana de alta resistencia y seguros vigentes para ingreso inmediato a faenas mineras, industriales y portuarias.
@@ -151,8 +151,8 @@ export const Fleet: React.FC = () => {
                   <strong className="text-base font-heading font-bold text-slate-900 dark:text-white">{fleet.capacityTon}</strong>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-industrial-900 border border-slate-200 dark:border-industrial-800">
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-semibold">Año y Motor</span>
-                  <strong className="text-base font-heading font-bold text-slate-900 dark:text-white">{fleet.year} • Cummins ISX</strong>
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-semibold">Motorización</span>
+                  <strong className="text-base font-heading font-bold text-slate-900 dark:text-white">Cummins ISX Heavy-Duty</strong>
                 </div>
               </div>
 
