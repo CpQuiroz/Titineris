@@ -5,85 +5,119 @@ import { generateWhatsAppLink } from '../utils/whatsapp';
 
 export const Fleet: React.FC = () => {
   const { fleet } = COMPANY_DATA;
-  const [selectedPhoto, setSelectedPhoto] = useState('/truck-steel-maestranza.jpg');
 
   const gallery = [
     {
+      src: '/hero-light.jpg',
+      title: 'International 9200 Heavy-Duty',
+      category: 'Tractocamión Principal',
+      subtitle: 'Unidad pesada año 2011 con motor Cummins ISX, alta tracción y mantenciones al día.'
+    },
+    {
       src: '/truck-steel-maestranza.jpg',
       title: 'Carga de Estructuras & Vigas',
-      subtitle: 'Operación en patio de Maestranza con amarras certificadas'
+      category: 'Especialidad Maestranza',
+      subtitle: 'Operación en patio metalúrgico con trincaje de cadenas Grado 70 certificadas.'
     },
     {
       src: '/truck-container-highway.jpg',
-      title: 'Transporte de Contenedor 40ft',
-      subtitle: 'En carretera central con piñas twist-lock de seguridad'
+      title: 'Transporte de Contenedores 40ft',
+      category: 'Carga Marítima',
+      subtitle: 'En carretera central con fijaciones twist-lock reglamentarias para contenedores y módulos.'
     },
     {
-      src: '/hero-light.jpg',
-      title: 'International 9200 en Faena',
-      subtitle: 'Tractocamión Heavy-Duty año 2011 con plataforma plana'
+      src: '/truck-highway-route.jpg',
+      title: 'Tránsito en Carretera Central',
+      category: 'Ruta Interurbana',
+      subtitle: 'Velocidad de crucero controlada, cumplimiento estricto de itinerario y puntualidad.'
+    },
+    {
+      src: '/truck-logistics-hub.jpg',
+      title: 'Logística en Centro de Distribución',
+      category: 'Parques Logísticos',
+      subtitle: 'Acceso y maniobras ágiles en andenes de carga de Santiago y regiones.'
+    },
+    {
+      src: '/truck-container-port.jpg',
+      title: 'Operación y Retiro Portuario',
+      category: 'Terminales & Puertos',
+      subtitle: 'Conexión continua con terminales de Valparaíso, San Antonio y puertos secos.'
     }
   ];
 
+  const [activeIndex, setActiveIndex] = useState(0);
+  const currentPhoto = gallery[activeIndex];
+
   return (
-    <section id="flota" className="py-24 bg-white dark:bg-industrial-900 border-t border-slate-200 dark:border-industrial-800 relative overflow-hidden transition-colors duration-200">
+    <section id="flota" className="py-24 bg-slate-50 dark:bg-industrial-900 border-t border-slate-200 dark:border-industrial-800 relative overflow-hidden transition-colors duration-200">
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         
-        {/* Section Heading */}
+        {/* Section Heading (Nazar Style) */}
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-industrial-800 text-blue-900 dark:text-amber-accent text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-industrial-800 text-blue-900 dark:text-amber-accent text-xs font-bold uppercase tracking-wider border border-blue-100 dark:border-industrial-700">
             <Truck className="w-4 h-4" />
             <span>NUESTRO EQUIPAMIENTO EN TERRENO</span>
           </div>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white">
+          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white uppercase tracking-tight">
             Flota Propia: <span className="text-blue-900 dark:text-amber-accent">{fleet.brand} {fleet.model}</span> ({fleet.year})
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-            Unidad pesada con mantenciones preventivas continuas, rampla plana de alta resistencia y seguros vigentes para ingreso inmediato a faenas mineras e industriales.
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            Unidad pesada con mantenciones preventivas rigurosas, rampla plana de alta resistencia y seguros vigentes para ingreso inmediato a faenas mineras, industriales y portuarias.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          {/* Left Column: Interactive Photo Showcase */}
+          {/* Left Column: Interactive Featured Stage + 6 Photos Strip */}
           <div className="lg:col-span-7 space-y-4">
             
-            {/* Main Featured Photo Display */}
-            <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-industrial-700 shadow-xl aspect-[16/10] bg-slate-100 dark:bg-industrial-950">
+            {/* Main Featured Photo Display with Cinematic Overlay */}
+            <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-industrial-700 shadow-2xl aspect-[16/10] bg-slate-950 group">
               <img
-                src={selectedPhoto}
-                alt="Camión International 9200 Transportes Itineris"
-                className="w-full h-full object-cover transition-all duration-300"
+                src={currentPhoto.src}
+                alt={currentPhoto.title}
+                className="w-full h-full object-cover transition-all duration-500 group-hover:scale-102"
               />
-              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/80 via-slate-950/40 to-transparent p-4 text-white">
-                <span className="text-xs font-mono font-bold text-orange-400 dark:text-amber-accent uppercase block">
-                  Foto Operativa en Faena
+              
+              {/* Overlay with info */}
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent pointer-events-none" />
+              
+              <div className="absolute top-4 left-4 bg-blue-950/80 backdrop-blur-md border border-blue-400/30 text-amber-accent px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider">
+                {currentPhoto.category}
+              </div>
+
+              <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 text-white space-y-1">
+                <span className="text-xs font-mono font-bold text-amber-accent uppercase tracking-wider block">
+                  Foto {activeIndex + 1} de {gallery.length} • Operaciones en Terreno
                 </span>
-                <p className="text-sm font-semibold">
-                  Tractocamión International 9200 con rampla plana de 28 toneladas
+                <h3 className="text-lg sm:text-xl font-heading font-bold text-white">
+                  {currentPhoto.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
+                  {currentPhoto.subtitle}
                 </p>
               </div>
             </div>
 
-            {/* Gallery Thumbnails */}
-            <div className="grid grid-cols-3 gap-3">
+            {/* Gallery Thumbnails Grid (All 6 Transport Views) */}
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
               {gallery.map((photo, idx) => (
                 <button
                   key={idx}
                   type="button"
-                  onClick={() => setSelectedPhoto(photo.src)}
-                  className={`relative rounded-xl overflow-hidden border-2 text-left transition-all ${
-                    selectedPhoto === photo.src
-                      ? 'border-blue-900 dark:border-amber-accent ring-2 ring-blue-500/30'
-                      : 'border-slate-200 dark:border-industrial-700 opacity-70 hover:opacity-100'
+                  onClick={() => setActiveIndex(idx)}
+                  className={`group relative rounded-xl overflow-hidden border-2 text-left transition-all aspect-[4/3] ${
+                    activeIndex === idx
+                      ? 'border-blue-900 dark:border-amber-accent ring-2 ring-blue-500/40 dark:ring-amber-accent/40 scale-102'
+                      : 'border-slate-200 dark:border-industrial-700 opacity-70 hover:opacity-100 hover:border-slate-400'
                   }`}
+                  title={photo.title}
                 >
-                  <img src={photo.src} alt={photo.title} className="w-full h-20 sm:h-24 object-cover" />
-                  <div className="p-1.5 bg-white dark:bg-industrial-900 border-t border-slate-100 dark:border-industrial-800">
-                    <span className="text-[10px] font-bold text-slate-800 dark:text-slate-200 truncate block">
-                      {photo.title}
-                    </span>
+                  <img src={photo.src} alt={photo.title} className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-transparent transition-colors" />
+                  <div className="absolute bottom-0 inset-x-0 bg-slate-950/80 p-1 text-[9px] font-bold text-white truncate text-center">
+                    {photo.category}
                   </div>
                 </button>
               ))}
@@ -91,49 +125,51 @@ export const Fleet: React.FC = () => {
 
           </div>
 
-          {/* Right Column: Technical Fleet Specs Card */}
+          {/* Right Column: Technical Specs Card (Nazar Style) */}
           <div className="lg:col-span-5 space-y-4">
             
-            <div className="rounded-2xl p-6 bg-slate-50 dark:bg-industrial-950 border border-slate-200 dark:border-industrial-800 shadow-xl space-y-5">
+            <div className="rounded-2xl p-6 bg-white dark:bg-industrial-950 border border-slate-200 dark:border-industrial-800 shadow-xl space-y-5">
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-industrial-800">
                 <div>
-                  <span className="text-[10px] font-mono font-bold text-orange-600 dark:text-amber-accent uppercase tracking-widest">
+                  <span className="text-[10px] font-mono font-bold text-orange-600 dark:text-amber-accent uppercase tracking-widest block">
                     FICHA TÉCNICA VEHICULAR
                   </span>
                   <h3 className="font-heading text-xl font-bold text-slate-900 dark:text-white">
                     International 9200 Heavy-Duty
                   </h3>
                 </div>
-                <Gauge className="w-6 h-6 text-slate-400" />
+                <div className="p-2.5 rounded-xl bg-blue-50 dark:bg-industrial-800 text-blue-900 dark:text-amber-accent">
+                  <Gauge className="w-6 h-6" />
+                </div>
               </div>
 
-              {/* Quick metrics */}
+              {/* Quick metrics grid */}
               <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="p-3 rounded-xl bg-white dark:bg-industrial-900 border border-slate-200 dark:border-industrial-800">
-                  <span className="text-[10px] text-slate-500 block uppercase font-medium">Capacidad Máxima</span>
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-industrial-900 border border-slate-200 dark:border-industrial-800">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-semibold">Capacidad Máxima</span>
                   <strong className="text-base font-heading font-bold text-slate-900 dark:text-white">{fleet.capacityTon}</strong>
                 </div>
-                <div className="p-3 rounded-xl bg-white dark:bg-industrial-900 border border-slate-200 dark:border-industrial-800">
-                  <span className="text-[10px] text-slate-500 block uppercase font-medium">Año y Motor</span>
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-industrial-900 border border-slate-200 dark:border-industrial-800">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-semibold">Año y Motor</span>
                   <strong className="text-base font-heading font-bold text-slate-900 dark:text-white">{fleet.year} • Cummins ISX</strong>
                 </div>
               </div>
 
               {/* Specs detail list */}
-              <div className="space-y-2.5 text-xs">
-                <div className="flex justify-between py-1.5 border-b border-slate-200 dark:border-industrial-800">
-                  <span className="text-slate-500 dark:text-slate-400">Tipo de Rampla:</span>
-                  <span className="font-semibold text-slate-800 dark:text-slate-200 text-right">Plataforma Plana con Piñas</span>
+              <div className="space-y-2 text-xs">
+                <div className="flex justify-between py-1.5 border-b border-slate-100 dark:border-industrial-800/80">
+                  <span className="text-slate-500 dark:text-slate-400">Tipo de Semirremolque:</span>
+                  <span className="font-semibold text-slate-800 dark:text-slate-200 text-right">Plataforma Plana con Piñas Twist-Lock</span>
                 </div>
-                <div className="flex justify-between py-1.5 border-b border-slate-200 dark:border-industrial-800">
-                  <span className="text-slate-500 dark:text-slate-400">Seguridad de Carga:</span>
+                <div className="flex justify-between py-1.5 border-b border-slate-100 dark:border-industrial-800/80">
+                  <span className="text-slate-500 dark:text-slate-400">Seguridad de Trincaje:</span>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">Cadenas G70 & Fajas certificadas</span>
                 </div>
-                <div className="flex justify-between py-1.5 border-b border-slate-200 dark:border-industrial-800">
+                <div className="flex justify-between py-1.5 border-b border-slate-100 dark:border-industrial-800/80">
                   <span className="text-slate-500 dark:text-slate-400">Conductor:</span>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">Licencia A5 Profesional al día</span>
                 </div>
-                <div className="flex justify-between py-1.5 border-b border-slate-200 dark:border-industrial-800">
+                <div className="flex justify-between py-1.5 border-b border-slate-100 dark:border-industrial-800/80">
                   <span className="text-slate-500 dark:text-slate-400">Documentación:</span>
                   <span className="font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5" /> Revisión y seguros al día
@@ -142,14 +178,14 @@ export const Fleet: React.FC = () => {
               </div>
 
               {/* Equipment features */}
-              <div className="space-y-2 pt-2">
-                <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block uppercase tracking-wider">
+              <div className="space-y-2 pt-1">
+                <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 block uppercase tracking-wider">
                   Equipamiento Estándar
                 </span>
                 {fleet.features.map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300">
+                  <div key={idx} className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-400">
                     <CheckCircle className="w-3.5 h-3.5 text-emerald-600 dark:text-amber-accent shrink-0 mt-0.5" />
-                    <span>{item}</span>
+                    <span className="leading-snug">{item}</span>
                   </div>
                 ))}
               </div>
@@ -159,7 +195,7 @@ export const Fleet: React.FC = () => {
                   href={generateWhatsAppLink({ details: "Consulta por disponibilidad de camión International 9200" })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 rounded-xl bg-blue-900 hover:bg-blue-950 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow"
+                  className="w-full py-3.5 rounded-full bg-blue-900 hover:bg-blue-950 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md hover:scale-[1.01]"
                 >
                   <Wrench className="w-4 h-4 text-amber-accent" />
                   <span>Consultar Disponibilidad de Camión</span>

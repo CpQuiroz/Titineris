@@ -1,148 +1,203 @@
-import React from 'react';
-import { MessageSquare, Phone, MapPin, CheckCircle2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { Phone, MapPin, ArrowRight, ShieldCheck, Truck } from 'lucide-react';
 import { COMPANY_DATA } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
 
 export const Hero: React.FC = () => {
-  return (
-    <section className="relative min-h-[90vh] flex items-center pt-28 pb-16 overflow-hidden bg-white dark:bg-industrial-950 transition-colors duration-200 border-b border-slate-200 dark:border-industrial-800">
-      
-      {/* Background Graphic Grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:24px_24px] opacity-40"></div>
-      <div className="absolute top-1/4 -left-48 w-96 h-96 bg-blue-500/10 dark:bg-amber-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+  const heroScenes = [
+    {
+      id: 'highway',
+      image: '/truck-highway-route.jpg',
+      label: 'En Carretera Central',
+      subtitle: 'Tránsito interurbano y regional con puntualidad de faena'
+    },
+    {
+      id: 'maestranza',
+      image: '/truck-steel-maestranza.jpg',
+      label: 'Carga en Maestranza',
+      subtitle: 'Vigas estructurales y perfiles pesados amarrados con cadenas G70'
+    },
+    {
+      id: 'container',
+      image: '/truck-container-highway.jpg',
+      label: 'Contenedor Marítimo',
+      subtitle: 'Módulos de 20 y 40 pies con piñas twist-lock reglamentarias'
+    },
+    {
+      id: 'fleet',
+      image: '/hero-light.jpg',
+      label: 'International 9200',
+      subtitle: 'Tractocamión Heavy-Duty con rampla plana hasta 28 toneladas'
+    }
+  ];
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+  const [activeSceneIndex, setActiveSceneIndex] = useState(0);
+  const activeScene = heroScenes[activeSceneIndex];
+
+  return (
+    <section className="relative min-h-[92vh] flex items-center pt-28 pb-20 overflow-hidden bg-slate-950 text-white transition-colors duration-200">
+      
+      {/* Dynamic Background Image with Smooth Transitions */}
+      {heroScenes.map((scene, idx) => (
+        <div
+          key={scene.id}
+          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+            idx === activeSceneIndex ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'
+          }`}
+          style={{ transitionProperty: 'opacity, transform' }}
+        >
+          <img
+            src={scene.image}
+            alt={scene.label}
+            className="w-full h-full object-cover object-center brightness-95"
+          />
+        </div>
+      ))}
+
+      {/* Cinematic Dark Gradient Overlays (Nazar Style: heavy on the left for contrast, open on the right) */}
+      <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/40 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/40 pointer-events-none" />
+      
+      {/* Subtle blueprint grid overlay */}
+      <div className="absolute inset-0 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:32px_32px] opacity-10 pointer-events-none" />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10 py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
-          {/* Left Column: Immediate Clarity & High Impact */}
-          <div className="lg:col-span-7 space-y-6">
+          {/* Left Column: Authoritative High-Contrast Typography */}
+          <div className="lg:col-span-8 space-y-6">
             
-            {/* Rubro Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-50 dark:bg-industrial-800/80 border border-orange-200 dark:border-amber-accent/40 text-orange-700 dark:text-amber-accent text-xs font-bold tracking-wide uppercase">
-              <span className="w-2 h-2 rounded-full bg-orange-600 dark:bg-amber-accent animate-pulse"></span>
-              <span>EMPRESA DE TRANSPORTE DE CARGA Y FLETES EN CHILE</span>
+            {/* Top pill badge */}
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-blue-900/60 backdrop-blur-md border border-blue-400/30 text-blue-200 text-xs font-bold tracking-wider uppercase">
+              <span className="w-2 h-2 rounded-full bg-amber-accent animate-pulse" />
+              <span>TRANSPORTES ITINERIS SpA • CHILE</span>
+              <span className="text-slate-400">•</span>
+              <span className="text-amber-accent font-mono">RUT 77.804.471-4</span>
             </div>
 
-            {/* Big Headline with 1-Second Clarity */}
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white leading-[1.08] tracking-tight">
-              Transporte de <span className="text-blue-900 dark:text-amber-accent">Carga Pesada</span>, Estructuras Metálicas y Contenedores
+            {/* Big Uppercase Headline */}
+            <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.08] tracking-tight uppercase">
+              Transporte de <span className="text-amber-accent">Carga Pesada</span>, Estructuras y Contenedores
             </h1>
 
-            {/* Clear Description in Chilean Spanish */}
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-              Fletes directos, seguros y puntuales en carretera. Tractocamión <strong>International 9200</strong> con rampla plana de alta resistencia. Salidas diarias desde nuestra base en <strong>La Cisterna, Santiago</strong> hacia obras y faenas en todo Chile. Facturación inmediata con <strong>RUT empresa (77.804.471-4)</strong>.
+            {/* Clear Chilean Spanish Subtitle */}
+            <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl font-normal">
+              Fletes directos, seguros y puntuales en carretera. Tractocamión <strong>International 9200</strong> con rampla plana de alta resistencia. Salidas diarias desde nuestra base en <strong>La Cisterna, Santiago</strong> hacia obras, minería y maestranzas en todo Chile.
             </p>
 
-            {/* 3 Visual Service Cards (What We Move) */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-industrial-900 border border-slate-200 dark:border-industrial-800 text-center shadow-sm">
-                <span className="text-2xl block mb-1">🏗️</span>
-                <strong className="text-xs font-bold text-slate-900 dark:text-white block">Estructuras Metálicas</strong>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">Vigas, perfiles y faenas</span>
+            {/* Quick Specs / Capabilities Row */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 max-w-xl">
+              <div className="p-3 rounded-xl bg-slate-900/70 backdrop-blur-md border border-slate-700/60">
+                <span className="text-xs text-slate-400 uppercase font-semibold block">Capacidad</span>
+                <strong className="text-sm font-bold text-white font-heading">Hasta 28 Toneladas</strong>
               </div>
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-industrial-900 border border-slate-200 dark:border-industrial-800 text-center shadow-sm">
-                <span className="text-2xl block mb-1">📦</span>
-                <strong className="text-xs font-bold text-slate-900 dark:text-white block">Contenedores</strong>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">20' y 40' pies marítimos</span>
+              <div className="p-3 rounded-xl bg-slate-900/70 backdrop-blur-md border border-slate-700/60">
+                <span className="text-xs text-slate-400 uppercase font-semibold block">Seguridad</span>
+                <strong className="text-sm font-bold text-amber-accent font-heading">Cadenas Grado 70</strong>
               </div>
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-industrial-900 border border-slate-200 dark:border-industrial-800 text-center shadow-sm">
-                <span className="text-2xl block mb-1">⚖️</span>
-                <strong className="text-xs font-bold text-slate-900 dark:text-white block">Cargas Generales</strong>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">Hasta 28 Toneladas</span>
+              <div className="p-3 rounded-xl bg-slate-900/70 backdrop-blur-md border border-slate-700/60 col-span-2 sm:col-span-1">
+                <span className="text-xs text-slate-400 uppercase font-semibold block">Cobertura</span>
+                <strong className="text-sm font-bold text-white font-heading">Nacional & Regiones</strong>
               </div>
             </div>
 
-            {/* Value bullets */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-              <div className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-amber-accent shrink-0" />
-                <span>Trato directo con el transportista</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-amber-accent shrink-0" />
-                <span>Amarras y cadenas grado 70 certificadas</span>
-              </div>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-3">
+            {/* Action Buttons (Nazar Style: White pill with colored circular arrow) */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
               <a
                 href={generateWhatsAppLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-whatsapp-green hover:bg-whatsapp-hover text-white dark:text-industrial-950 font-bold text-base transition-all duration-200 shadow-lg hover:shadow-whatsapp-green/20 hover:scale-[1.02]"
+                className="group inline-flex items-center justify-between gap-4 px-6 py-4 rounded-full bg-white hover:bg-slate-100 text-slate-950 font-bold text-base transition-all duration-300 shadow-2xl hover:shadow-white/20 hover:scale-[1.02]"
               >
-                <MessageSquare className="w-5 h-5 fill-current" />
-                <span>Cotizar al WhatsApp ({COMPANY_DATA.contact.phoneDisplay})</span>
+                <span>Cotizar Servicio al WhatsApp</span>
+                <div className="w-8 h-8 rounded-full bg-blue-900 group-hover:bg-whatsapp-green text-white flex items-center justify-center transition-colors">
+                  <ArrowRight className="w-4 h-4" />
+                </div>
               </a>
 
               <a
                 href={`tel:${COMPANY_DATA.contact.phoneRaw}`}
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-blue-900 hover:bg-blue-950 text-white font-bold text-base shadow-md transition-all duration-200 hover:scale-[1.02]"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-slate-900/80 hover:bg-slate-800 text-white font-bold text-sm border border-slate-700 backdrop-blur-md transition-all duration-200 hover:scale-[1.02]"
               >
-                <Phone className="w-4 h-4 fill-current" />
-                <span>Llamar Directo</span>
+                <Phone className="w-4 h-4 text-amber-accent fill-current" />
+                <span>{COMPANY_DATA.contact.phoneDisplay}</span>
               </a>
             </div>
 
-            {/* Base address badge */}
-            <div className="flex items-center gap-2 pt-1 text-xs text-slate-500 dark:text-slate-400">
-              <MapPin className="w-4 h-4 text-orange-600 dark:text-amber-accent shrink-0" />
-              <span>Base central: <strong>{COMPANY_DATA.address.street}, {COMPANY_DATA.address.commune}</strong> (Salida inmediata a Ruta 5 y Vespucio Sur)</span>
+            {/* Base address / immediate access info */}
+            <div className="flex items-center gap-2 pt-2 text-xs text-slate-300">
+              <MapPin className="w-4 h-4 text-amber-accent shrink-0" />
+              <span>Base Central: <strong>{COMPANY_DATA.address.street}, {COMPANY_DATA.address.commune}</strong> (Salida inmediata a Ruta 5 y Vespucio Sur)</span>
             </div>
+
           </div>
 
-          {/* Right Column: Clear Daylight Truck Photo Card */}
-          <div className="lg:col-span-5">
-            <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-industrial-700 bg-white dark:bg-industrial-900 shadow-2xl group">
-              
-              {/* Image banner */}
-              <div className="relative aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-industrial-950">
-                <img
-                  src="/hero-light.jpg"
-                  alt="Camión International 9200 Transportes Itineris SpA"
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                  loading="eager"
-                />
-                
-                {/* Status chip */}
-                <div className="absolute top-4 right-4 bg-emerald-600 text-white px-3 py-1.5 rounded-full shadow-lg flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-white animate-ping"></span>
-                  <span className="text-xs font-bold">Unidad Operativa</span>
+          {/* Right Column: Transport Photo Selector Bar & Active Scene Details */}
+          <div className="lg:col-span-4 space-y-4">
+            
+            {/* Active Scene Card */}
+            <div className="rounded-2xl bg-slate-900/85 backdrop-blur-xl border border-slate-700/70 p-5 shadow-2xl space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-mono font-bold text-amber-accent uppercase tracking-wider flex items-center gap-1.5">
+                  <Truck className="w-3.5 h-3.5" />
+                  Fotografía Operativa
+                </span>
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                  Unidad en Servicio
+                </span>
+              </div>
+
+              <div>
+                <h3 className="font-heading text-lg font-bold text-white">
+                  {activeScene.label}
+                </h3>
+                <p className="text-xs text-slate-300 mt-1 leading-relaxed">
+                  {activeScene.subtitle}
+                </p>
+              </div>
+
+              {/* Thumbnail Selector (Explore all 4 transport photos directly from Hero) */}
+              <div className="pt-2 border-t border-slate-800">
+                <span className="text-[10px] text-slate-400 uppercase tracking-wider block mb-2 font-semibold">
+                  Explorar equipos y operaciones:
+                </span>
+                <div className="grid grid-cols-4 gap-2">
+                  {heroScenes.map((scene, idx) => (
+                    <button
+                      key={scene.id}
+                      type="button"
+                      onClick={() => setActiveSceneIndex(idx)}
+                      className={`relative aspect-[4/3] rounded-lg overflow-hidden border-2 transition-all ${
+                        idx === activeSceneIndex
+                          ? 'border-amber-accent ring-2 ring-amber-accent/40 scale-105'
+                          : 'border-slate-700 opacity-60 hover:opacity-100 hover:border-slate-500'
+                      }`}
+                    >
+                      <img src={scene.image} alt={scene.label} className="w-full h-full object-cover" />
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              {/* Technical summary under image */}
-              <div className="p-5 space-y-3 bg-white dark:bg-industrial-900/90">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-industrial-800">
-                  <div>
-                    <h3 className="font-heading text-lg font-bold text-slate-900 dark:text-white">International 9200 (Año 2011)</h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Tractocamión Heavy-Duty con Rampla Plana</p>
-                  </div>
-                  <div className="text-right">
-                    <span className="inline-block px-2.5 py-1 rounded text-xs font-mono font-bold bg-orange-100 dark:bg-amber-accent/20 text-orange-800 dark:text-amber-accent border border-orange-200 dark:border-amber-accent/30">
-                      Hasta 28 Ton
-                    </span>
-                  </div>
+              {/* Operational quick trust chips */}
+              <div className="grid grid-cols-2 gap-2 pt-2 text-[11px] text-slate-300 font-medium">
+                <div className="flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-amber-accent shrink-0" />
+                  <span>Seguro de carga</span>
                 </div>
-
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div className="bg-slate-50 dark:bg-industrial-800/60 p-2.5 rounded-lg border border-slate-200 dark:border-industrial-700/60">
-                    <span className="text-slate-500 dark:text-slate-400 block text-[10px] uppercase font-semibold">RUT Empresa</span>
-                    <strong className="text-slate-800 dark:text-slate-200 font-mono">77.804.471-4</strong>
-                  </div>
-                  <div className="bg-slate-50 dark:bg-industrial-800/60 p-2.5 rounded-lg border border-slate-200 dark:border-industrial-700/60">
-                    <span className="text-slate-500 dark:text-slate-400 block text-[10px] uppercase font-semibold">Teléfono Comercial</span>
-                    <strong className="text-blue-900 dark:text-amber-accent font-bold">+56 9 9141 5495</strong>
-                  </div>
+                <div className="flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-amber-accent shrink-0" />
+                  <span>Chofer A5 al día</span>
                 </div>
               </div>
 
             </div>
+
           </div>
 
         </div>
       </div>
+
     </section>
   );
 };

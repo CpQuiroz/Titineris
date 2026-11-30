@@ -35,6 +35,7 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        heading: ['Montserrat', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
       }
     },
   },

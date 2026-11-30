@@ -83,9 +83,23 @@ export const SERVICES: ServiceItem[] = [
       "Encarpado impermeable y protección de esquinas",
       "Facturación inmediata con RUT empresa (77.804.471-4)"
     ],
-    tag: "Todo Destino",
+    tag: "Carga Directa",
     iconName: "Truck",
-    image: "/hero-light.jpg"
+    image: "/truck-heavy-freight.jpg"
+  },
+  {
+    id: "logistica-faena",
+    title: "Logística Industrial & Faenas",
+    shortDesc: "Despacho programado a parques industriales, obras viales y centros de distribución en todo Chile.",
+    fullDesc: "Operaciones continuas con soporte logístico punto a punto, documentación de carga al día y respuesta comercial ágil.",
+    features: [
+      "Acceso directo a autopistas desde base en La Cisterna",
+      "Seguro de carga para faenas industriales y mineras",
+      "Reporte de posición y hora estimada de llegada en ruta"
+    ],
+    tag: "Cobertura Nacional",
+    iconName: "Truck",
+    image: "/truck-logistics-hub.jpg"
   }
 ];
 

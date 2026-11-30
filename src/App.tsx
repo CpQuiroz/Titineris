@@ -5,6 +5,7 @@ import { Hero } from './components/Hero';
 import { TrustBar } from './components/TrustBar';
 import { Services } from './components/Services';
 import { Fleet } from './components/Fleet';
+import { Standards } from './components/Standards';
 import { Clients } from './components/Clients';
 import { Coverage } from './components/Coverage';
 import { QuoteForm } from './components/QuoteForm';
@@ -21,6 +22,7 @@ export const App: React.FC = () => {
           <TrustBar />
           <Services />
           <Fleet />
+          <Standards />
           <Clients />
           <Coverage />
           <QuoteForm />
