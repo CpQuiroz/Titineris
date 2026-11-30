@@ -2,6 +2,7 @@ import React from 'react';
 import { Phone, Mail, MapPin, Clock } from 'lucide-react';
 import { COMPANY_DATA } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
+import { asset } from '../utils/assets';
 
 export const Footer: React.FC = () => {
   return (
@@ -13,12 +14,21 @@ export const Footer: React.FC = () => {
           {/* Brand & Legal Info */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-amber-accent flex items-center justify-center">
-                <span className="font-heading text-lg font-bold text-industrial-950">I</span>
+              <div className="w-11 h-11 rounded-xl overflow-hidden bg-white shadow-md border border-slate-700 shrink-0 p-0.5">
+                <img
+                  src={asset('/itineris-logo-brand.jpg')}
+                  alt="Logo Transportes Itineris SpA"
+                  className="w-full h-full object-cover scale-110"
+                />
               </div>
-              <span className="font-heading text-xl font-bold text-white tracking-wider">
-                ITINERIS SpA
-              </span>
+              <div>
+                <span className="font-heading text-xl font-bold text-white tracking-wider block">
+                  ITINERIS SpA
+                </span>
+                <span className="text-[10px] text-amber-accent font-semibold uppercase tracking-wider block">
+                  Transportes de Carga
+                </span>
+              </div>
             </div>
             
             <p className="text-xs text-slate-400 leading-relaxed">
