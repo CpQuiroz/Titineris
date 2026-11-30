@@ -10,9 +10,9 @@ export const Fleet: React.FC = () => {
   const gallery = [
     {
       src: '/hero-light.jpg',
-      title: 'International 9200 Heavy-Duty',
-      category: 'Tractocamión Principal',
-      subtitle: 'Unidad pesada con motor Cummins ISX Heavy-Duty, alta tracción y mantenciones al día.'
+      title: 'Tractocamiones Heavy-Duty',
+      category: 'Flota Pesada',
+      subtitle: 'Unidades de alto tonelaje con motorización Cummins Heavy-Duty, alta tracción y mantenciones al día.'
     },
     {
       src: '/truck-steel-maestranza.jpg',
@@ -61,10 +61,10 @@ export const Fleet: React.FC = () => {
             <span>NUESTRO EQUIPAMIENTO EN TERRENO</span>
           </div>
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white uppercase tracking-tight">
-            Flota Propia: <span className="text-blue-900 dark:text-amber-accent">{fleet.brand} {fleet.model}</span> Heavy-Duty
+            Flota Propia: <span className="text-blue-900 dark:text-amber-accent">Tractocamiones Heavy-Duty</span> & Ramplas Planas
           </h2>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            Unidad pesada con mantenciones preventivas rigurosas, rampla plana de alta resistencia y seguros vigentes para ingreso inmediato a faenas mineras, industriales y portuarias.
+            Flota propia de unidades pesadas preparadas para alta exigencia en carretera, ramplas planas reforzadas de 28 toneladas y seguros vigentes para ingreso inmediato a faenas mineras, industriales y portuarias en todo Chile.
           </p>
         </div>
 
@@ -133,10 +133,10 @@ export const Fleet: React.FC = () => {
               <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-industrial-800">
                 <div>
                   <span className="text-[10px] font-mono font-bold text-orange-600 dark:text-amber-accent uppercase tracking-widest block">
-                    FICHA TÉCNICA VEHICULAR
+                    FICHA TÉCNICA DE FLOTA
                   </span>
                   <h3 className="font-heading text-xl font-bold text-slate-900 dark:text-white">
-                    International 9200 Heavy-Duty
+                    Tractocamiones & Equipamiento
                   </h3>
                 </div>
                 <div className="p-2.5 rounded-xl bg-blue-50 dark:bg-industrial-800 text-blue-900 dark:text-amber-accent">
@@ -147,33 +147,33 @@ export const Fleet: React.FC = () => {
               {/* Quick metrics grid */}
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-industrial-900 border border-slate-200 dark:border-industrial-800">
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-semibold">Capacidad Máxima</span>
-                  <strong className="text-base font-heading font-bold text-slate-900 dark:text-white">{fleet.capacityTon}</strong>
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-semibold">Capacidad de Carga</span>
+                  <strong className="text-base font-heading font-bold text-slate-900 dark:text-white">Hasta 28 Ton / Unidad</strong>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-industrial-900 border border-slate-200 dark:border-industrial-800">
                   <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-semibold">Motorización</span>
-                  <strong className="text-base font-heading font-bold text-slate-900 dark:text-white">Cummins ISX Heavy-Duty</strong>
+                  <strong className="text-base font-heading font-bold text-slate-900 dark:text-white">Cummins Heavy-Duty</strong>
                 </div>
               </div>
 
               {/* Specs detail list */}
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between py-1.5 border-b border-slate-100 dark:border-industrial-800/80">
-                  <span className="text-slate-500 dark:text-slate-400">Tipo de Semirremolque:</span>
-                  <span className="font-semibold text-slate-800 dark:text-slate-200 text-right">Plataforma Plana con Piñas Twist-Lock</span>
+                  <span className="text-slate-500 dark:text-slate-400">Tipo de Semirremolques:</span>
+                  <span className="font-semibold text-slate-800 dark:text-slate-200 text-right">Ramplas Planas con Piñas Twist-Lock</span>
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-slate-100 dark:border-industrial-800/80">
                   <span className="text-slate-500 dark:text-slate-400">Seguridad de Trincaje:</span>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">Cadenas G70 & Fajas certificadas</span>
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-slate-100 dark:border-industrial-800/80">
-                  <span className="text-slate-500 dark:text-slate-400">Conductor:</span>
+                  <span className="text-slate-500 dark:text-slate-400">Conductores:</span>
                   <span className="font-semibold text-slate-800 dark:text-slate-200">Licencia A5 Profesional al día</span>
                 </div>
                 <div className="flex justify-between py-1.5 border-b border-slate-100 dark:border-industrial-800/80">
                   <span className="text-slate-500 dark:text-slate-400">Documentación:</span>
                   <span className="font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5" /> Revisión y seguros al día
+                    <ShieldCheck className="w-3.5 h-3.5" /> Revisiones y seguros al día
                   </span>
                 </div>
               </div>
@@ -193,13 +193,13 @@ export const Fleet: React.FC = () => {
 
               <div className="pt-2">
                 <a
-                  href={generateWhatsAppLink({ details: "Consulta por disponibilidad de camión International 9200" })}
+                  href={generateWhatsAppLink({ details: "Consulta por disponibilidad de flota de carga pesada" })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-3.5 rounded-full bg-blue-900 hover:bg-blue-950 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md hover:scale-[1.01]"
                 >
                   <Wrench className="w-4 h-4 text-amber-accent" />
-                  <span>Consultar Disponibilidad de Camión</span>
+                  <span>Consultar Disponibilidad de Flota</span>
                 </a>
               </div>
 

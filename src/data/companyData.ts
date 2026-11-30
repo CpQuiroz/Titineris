@@ -28,18 +28,19 @@ export const COMPANY_DATA: CompanyInfo = {
     facebook: "https://facebook.com/transportesitineris",
   },
   fleet: {
-    brand: "International",
-    model: "9200",
-    year: 2011,
-    engine: "Cummins ISX / Heavy-Duty",
-    capacityTon: "Hasta 28 Toneladas",
-    trailerType: "Rampla plana / Plataforma multipropósito con piñas porta contenedor y cadenas de alta tracción",
-    status: "Operativo con revisión técnica y seguros vigentes",
+    brand: "Flota Heavy-Duty",
+    model: "Tractocamiones & Ramplas",
+    year: 0,
+    engine: "Motores Cummins Heavy-Duty / Alta Potencia",
+    capacityTon: "Hasta 28 Toneladas por unidad",
+    trailerType: "Ramplas planas y plataformas multipropósito con piñas portacontenedor y cadenas de tracción",
+    status: "Flota 100% operativa con revisiones técnicas y seguros vigentes",
     features: [
-      "Plataforma reforzada apta para vigas y estructuras largas de maestranza",
-      "Seguro de carga para faenas industriales y mineras",
-      "Cinturones de amarre certificados y cadenas grado 70",
-      "Conductor profesional con licencia A5 y exámenes de altura al día"
+      "Plataformas reforzadas aptas para vigas y estructuras largas de maestranza",
+      "Seguros de carga para faenas industriales y mineras",
+      "Cinturones de amarre certificados y cadenas Grado 70",
+      "Conductores profesionales con licencia A5 y exámenes de altura al día",
+      "Capacidad operativa para despachos simultáneos y viajes programados"
     ]
   }
 };

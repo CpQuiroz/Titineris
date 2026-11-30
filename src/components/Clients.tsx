@@ -35,7 +35,7 @@ export const Clients: React.FC = () => {
               <div className="lg:col-span-5 relative bg-slate-100 dark:bg-industrial-950 aspect-[4/3] lg:aspect-auto">
                 <img
                   src={asset('/truck-steel-maestranza.jpg')}
-                  alt="Camión International en Maestranza cargando vigas"
+                  alt="Carguío de vigas en Maestranza Cachapoal - Transportes Itineris"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute top-4 left-4 bg-orange-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md uppercase tracking-wider">

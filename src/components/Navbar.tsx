@@ -142,7 +142,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setMobileMenuOpen(false)}
               className="block px-3 py-2 rounded-md text-base font-semibold dark:text-slate-300 text-slate-700 hover:text-slate-950 dark:hover:text-white"
             >
-              Nuestra Flota (International 9200)
+              Nuestra Flota de Carga Pesada
             </a>
             <a
               href="#estandares"

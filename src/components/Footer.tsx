@@ -41,7 +41,7 @@ export const Footer: React.FC = () => {
               <li><a href="#servicios" className="hover:text-amber-accent transition-colors">Transporte de Estructuras Metálicas</a></li>
               <li><a href="#servicios" className="hover:text-amber-accent transition-colors">Traslado de Contenedores 20' y 40'</a></li>
               <li><a href="#servicios" className="hover:text-amber-accent transition-colors">Cargas Generales & Palletizadas</a></li>
-              <li><a href="#flota" className="hover:text-amber-accent transition-colors">Tractocamión International 9200</a></li>
+              <li><a href="#flota" className="hover:text-amber-accent transition-colors">Flota de Tractocamiones & Ramplas</a></li>
               <li><a href="#cobertura" className="hover:text-amber-accent transition-colors">Fletes Santiago y Regiones</a></li>
             </ul>
           </div>

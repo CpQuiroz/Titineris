@@ -27,8 +27,8 @@ export const Hero: React.FC = () => {
     {
       id: 'fleet',
       image: '/hero-light.jpg',
-      label: 'International 9200',
-      subtitle: 'Tractocamión Heavy-Duty con rampla plana hasta 28 toneladas'
+      label: 'Flota Heavy-Duty',
+      subtitle: 'Tractocamiones de alto tonelaje con ramplas planas hasta 28 toneladas por unidad'
     }
   ];
 
@@ -83,14 +83,14 @@ export const Hero: React.FC = () => {
 
             {/* Clear Chilean Spanish Subtitle */}
             <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl font-normal">
-              Fletes directos, seguros y puntuales en carretera. Tractocamión <strong>International 9200</strong> con rampla plana de alta resistencia. Salidas diarias desde nuestra base en <strong>La Cisterna, Santiago</strong> hacia obras, minería y maestranzas en todo Chile.
+              Fletes directos, seguros y puntuales en carretera. <strong>Flota propia de tractocamiones Heavy-Duty</strong> con ramplas planas reforzadas, amarras grado 70 y piñas portacontenedor. Salidas diarias desde nuestra base en <strong>La Cisterna, Santiago</strong> hacia obras, minería y maestranzas en todo Chile.
             </p>
 
             {/* Quick Specs / Capabilities Row */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 max-w-xl">
               <div className="p-3 rounded-xl bg-slate-900/70 backdrop-blur-md border border-slate-700/60">
                 <span className="text-xs text-slate-400 uppercase font-semibold block">Capacidad</span>
-                <strong className="text-sm font-bold text-white font-heading">Hasta 28 Toneladas</strong>
+                <strong className="text-sm font-bold text-white font-heading">Hasta 28 Ton / Unidad</strong>
               </div>
               <div className="p-3 rounded-xl bg-slate-900/70 backdrop-blur-md border border-slate-700/60">
                 <span className="text-xs text-slate-400 uppercase font-semibold block">Seguridad</span>
@@ -144,7 +144,7 @@ export const Hero: React.FC = () => {
                   Fotografía Operativa
                 </span>
                 <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                  Unidad en Servicio
+                  Flota Operativa
                 </span>
               </div>
 
