@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Phone, MapPin, ArrowRight, ShieldCheck, Truck } from 'lucide-react';
 import { COMPANY_DATA } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
+import { asset } from '../utils/assets';
 
 export const Hero: React.FC = () => {
   const heroScenes = [
@@ -47,7 +48,7 @@ export const Hero: React.FC = () => {
           style={{ transitionProperty: 'opacity, transform' }}
         >
           <img
-            src={scene.image}
+            src={asset(scene.image)}
             alt={scene.label}
             className="w-full h-full object-cover object-center brightness-95"
           />
@@ -173,7 +174,7 @@ export const Hero: React.FC = () => {
                           : 'border-slate-700 opacity-60 hover:opacity-100 hover:border-slate-500'
                       }`}
                     >
-                      <img src={scene.image} alt={scene.label} className="w-full h-full object-cover" />
+                      <img src={asset(scene.image)} alt={scene.label} className="w-full h-full object-cover" />
                     </button>
                   ))}
                 </div>

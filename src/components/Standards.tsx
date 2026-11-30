@@ -2,6 +2,7 @@ import React from 'react';
 import { ShieldCheck, Award, FileText, CheckCircle2, Phone, ArrowRight, UserCheck } from 'lucide-react';
 import { COMPANY_DATA } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
+import { asset } from '../utils/assets';
 
 export const Standards: React.FC = () => {
   const standards = [
@@ -117,7 +118,7 @@ export const Standards: React.FC = () => {
                 {/* Image Header with Number Tag */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-industrial-950">
                   <img
-                    src={pillar.image}
+                    src={asset(pillar.image)}
                     alt={pillar.title}
                     className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
                   />
@@ -157,7 +158,7 @@ export const Standards: React.FC = () => {
         {/* Bottom: Pre-Footer CTA with Full-Width Transport Image Background (Nazar Style: "¿Listo para Mover tu Carga?") */}
         <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-slate-950 text-white border border-slate-800">
           <img
-            src="/truck-highway-route.jpg"
+            src={asset('/truck-highway-route.jpg')}
             alt="Camión de carga en ruta Transportes Itineris"
             className="absolute inset-0 w-full h-full object-cover object-center brightness-50"
           />

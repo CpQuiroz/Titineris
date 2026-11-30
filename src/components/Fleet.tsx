@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Truck, ShieldCheck, Wrench, Gauge, CheckCircle } from 'lucide-react';
 import { COMPANY_DATA } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
+import { asset } from '../utils/assets';
 
 export const Fleet: React.FC = () => {
   const { fleet } = COMPANY_DATA;
@@ -75,7 +76,7 @@ export const Fleet: React.FC = () => {
             {/* Main Featured Photo Display with Cinematic Overlay */}
             <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-industrial-700 shadow-2xl aspect-[16/10] bg-slate-950 group">
               <img
-                src={currentPhoto.src}
+                src={asset(currentPhoto.src)}
                 alt={currentPhoto.title}
                 className="w-full h-full object-cover transition-all duration-500 group-hover:scale-102"
               />
@@ -114,7 +115,7 @@ export const Fleet: React.FC = () => {
                   }`}
                   title={photo.title}
                 >
-                  <img src={photo.src} alt={photo.title} className="w-full h-full object-cover" />
+                  <img src={asset(photo.src)} alt={photo.title} className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-transparent transition-colors" />
                   <div className="absolute bottom-0 inset-x-0 bg-slate-950/80 p-1 text-[9px] font-bold text-white truncate text-center">
                     {photo.category}

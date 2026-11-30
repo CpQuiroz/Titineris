@@ -2,6 +2,7 @@ import React from 'react';
 import { Building2, ShieldCheck, CheckCircle2, Quote, ArrowRight } from 'lucide-react';
 import { CLIENTS } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
+import { asset } from '../utils/assets';
 
 export const Clients: React.FC = () => {
   const featuredClient = CLIENTS.find(c => c.featured);
@@ -33,7 +34,7 @@ export const Clients: React.FC = () => {
               {/* Photo of truck at maestranza */}
               <div className="lg:col-span-5 relative bg-slate-100 dark:bg-industrial-950 aspect-[4/3] lg:aspect-auto">
                 <img
-                  src="/truck-steel-maestranza.jpg"
+                  src={asset('/truck-steel-maestranza.jpg')}
                   alt="Camión International en Maestranza cargando vigas"
                   className="w-full h-full object-cover"
                 />

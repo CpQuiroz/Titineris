@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { MapPin, Navigation, ArrowRight, Truck, CheckCircle2 } from 'lucide-react';
 import { COVERAGE_REGIONS } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
+import { asset } from '../utils/assets';
 
 export const Coverage: React.FC = () => {
   const [selectedRegionIndex, setSelectedRegionIndex] = useState(0);
@@ -78,7 +79,7 @@ export const Coverage: React.FC = () => {
               {/* Transport in Route Image */}
               <div className="relative aspect-[16/9] overflow-hidden bg-slate-950">
                 <img
-                  src="/truck-highway-route.jpg"
+                  src={asset('/truck-highway-route.jpg')}
                   alt="Camión en carretera de Chile"
                   className="w-full h-full object-cover object-center"
                 />

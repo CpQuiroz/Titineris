@@ -2,6 +2,7 @@ import React from 'react';
 import { HardHat, Box, Truck, Check, ArrowRight } from 'lucide-react';
 import { SERVICES } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
+import { asset } from '../utils/assets';
 
 export const Services: React.FC = () => {
   const getIcon = (iconName: string) => {
@@ -46,7 +47,7 @@ export const Services: React.FC = () => {
                 {service.image && (
                   <div className="relative aspect-[16/11] overflow-hidden bg-slate-200 dark:bg-industrial-950">
                     <img
-                      src={service.image}
+                      src={asset(service.image)}
                       alt={service.title}
                       className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
                     />
