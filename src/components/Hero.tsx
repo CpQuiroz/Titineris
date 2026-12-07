@@ -7,10 +7,10 @@ import { asset } from '../utils/assets';
 export const Hero: React.FC = () => {
   const heroScenes = [
     {
-      id: 'highway',
-      image: '/truck-highway-route.jpg',
-      label: 'En Carretera Central',
-      subtitle: 'Tránsito interurbano y regional con puntualidad de faena'
+      id: 'fleet',
+      image: '/truck-fleet-heavy.jpg',
+      label: 'Flota Propia Heavy-Duty',
+      subtitle: 'Tractocamiones de alto tonelaje con ramplas planas hasta 28 toneladas por unidad'
     },
     {
       id: 'maestranza',
@@ -25,10 +25,10 @@ export const Hero: React.FC = () => {
       subtitle: 'Módulos de 20 y 40 pies con piñas twist-lock reglamentarias'
     },
     {
-      id: 'fleet',
-      image: '/truck-fleet-heavy.jpg',
-      label: 'Flota Heavy-Duty',
-      subtitle: 'Tractocamiones de alto tonelaje con ramplas planas hasta 28 toneladas por unidad'
+      id: 'highway',
+      image: '/truck-highway-route.jpg',
+      label: 'En Carretera Central',
+      subtitle: 'Tránsito interurbano y regional con puntualidad de faena'
     }
   ];
 
@@ -50,14 +50,14 @@ export const Hero: React.FC = () => {
           <img
             src={asset(scene.image)}
             alt={scene.label}
-            className="w-full h-full object-cover object-center brightness-95"
+            className="w-full h-full object-cover object-[65%_center]"
           />
         </div>
       ))}
 
       {/* Cinematic Dark Gradient Overlays (Nazar Style: heavy on the left for contrast, open on the right) */}
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-slate-950/80 to-slate-950/95 lg:bg-gradient-to-r lg:from-slate-950 lg:via-slate-950/85 lg:to-slate-950/40 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/40 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/65 to-slate-950/90 lg:bg-gradient-to-r lg:from-slate-950/90 lg:via-slate-950/60 lg:to-slate-950/20 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent pointer-events-none" />
       
       {/* Subtle blueprint grid overlay */}
       <div className="absolute inset-0 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:32px_32px] opacity-10 pointer-events-none" />
@@ -66,7 +66,7 @@ export const Hero: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
           {/* Left Column: Authoritative High-Contrast Typography */}
-          <div className="lg:col-span-8 space-y-6">
+          <div className="lg:col-span-7 space-y-6">
             
             {/* Top pill badge */}
             <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-blue-900/60 backdrop-blur-md border border-blue-400/30 text-blue-200 text-[11px] sm:text-xs font-bold tracking-wider uppercase">
@@ -133,62 +133,72 @@ export const Hero: React.FC = () => {
 
           </div>
 
-          {/* Right Column: Transport Photo Selector Bar & Active Scene Details */}
-          <div className="lg:col-span-4 space-y-4">
+          {/* Right Column: Transport Photo Showcase & Active Scene Selector */}
+          <div className="lg:col-span-5 space-y-4">
             
-            {/* Active Scene Card */}
-            <div className="rounded-2xl bg-slate-900/85 backdrop-blur-xl border border-slate-700/70 p-5 shadow-2xl space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-mono font-bold text-amber-accent uppercase tracking-wider flex items-center gap-1.5">
+            {/* Active Scene Showcase Card */}
+            <div className="rounded-2xl bg-slate-900/85 backdrop-blur-xl border border-slate-700/70 overflow-hidden shadow-2xl">
+              {/* Crisp Daylight Truck Photo Window */}
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-950">
+                <img
+                  src={asset(activeScene.image)}
+                  alt={activeScene.label}
+                  className="w-full h-full object-cover object-center transition-all duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none" />
+
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-slate-700/70 text-[10px] font-mono font-bold text-amber-accent uppercase tracking-wider inline-flex items-center gap-1.5">
                   <Truck className="w-3.5 h-3.5" />
                   Fotografía Operativa
                 </span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-600/90 text-white shadow">
                   Flota Operativa
                 </span>
-              </div>
 
-              <div>
-                <h3 className="font-heading text-lg font-bold text-white">
-                  {activeScene.label}
-                </h3>
-                <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-                  {activeScene.subtitle}
-                </p>
-              </div>
-
-              {/* Thumbnail Selector (Explore all 4 transport photos directly from Hero) */}
-              <div className="pt-2 border-t border-slate-800">
-                <span className="text-[10px] text-slate-400 uppercase tracking-wider block mb-2 font-semibold">
-                  Explorar equipos y operaciones:
-                </span>
-                <div className="grid grid-cols-4 gap-2">
-                  {heroScenes.map((scene, idx) => (
-                    <button
-                      key={scene.id}
-                      type="button"
-                      onClick={() => setActiveSceneIndex(idx)}
-                      className={`relative aspect-[4/3] rounded-lg overflow-hidden border-2 transition-all ${
-                        idx === activeSceneIndex
-                          ? 'border-amber-accent ring-2 ring-amber-accent/40 scale-105'
-                          : 'border-slate-700 opacity-60 hover:opacity-100 hover:border-slate-500'
-                      }`}
-                    >
-                      <img src={asset(scene.image)} alt={scene.label} className="w-full h-full object-cover" />
-                    </button>
-                  ))}
+                <div className="absolute bottom-3 left-4 right-4 text-white">
+                  <h3 className="font-heading text-base sm:text-lg font-bold leading-tight">
+                    {activeScene.label}
+                  </h3>
+                  <p className="text-[11px] sm:text-xs text-slate-200 mt-0.5 leading-snug line-clamp-2">
+                    {activeScene.subtitle}
+                  </p>
                 </div>
               </div>
 
-              {/* Operational quick trust chips */}
-              <div className="grid grid-cols-2 gap-2 pt-2 text-[11px] text-slate-300 font-medium">
-                <div className="flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-amber-accent shrink-0" />
-                  <span>Seguro de carga</span>
+              <div className="p-4 space-y-3">
+                {/* Thumbnail Selector (Explore all 4 transport photos directly from Hero) */}
+                <div>
+                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block mb-2 font-semibold">
+                    Explorar equipos y operaciones:
+                  </span>
+                  <div className="grid grid-cols-4 gap-2">
+                    {heroScenes.map((scene, idx) => (
+                      <button
+                        key={scene.id}
+                        type="button"
+                        onClick={() => setActiveSceneIndex(idx)}
+                        className={`relative aspect-[4/3] rounded-lg overflow-hidden border-2 transition-all ${
+                          idx === activeSceneIndex
+                            ? 'border-amber-accent ring-2 ring-amber-accent/40 scale-105'
+                            : 'border-slate-700 opacity-60 hover:opacity-100 hover:border-slate-500'
+                        }`}
+                      >
+                        <img src={asset(scene.image)} alt={scene.label} className="w-full h-full object-cover" />
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-amber-accent shrink-0" />
-                  <span>Chofer A5 al día</span>
+
+                {/* Operational quick trust chips */}
+                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800 text-[11px] text-slate-300 font-medium">
+                  <div className="flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 text-amber-accent shrink-0" />
+                    <span>Seguro de carga</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 text-amber-accent shrink-0" />
+                    <span>Chofer A5 al día</span>
+                  </div>
                 </div>
               </div>
 
