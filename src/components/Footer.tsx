@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { Mail, MapPin, Clock } from 'lucide-react';
 import { COMPANY_DATA } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
 import { asset } from '../utils/assets';
@@ -65,12 +65,6 @@ export const Footer: React.FC = () => {
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-amber-accent shrink-0 mt-0.5" />
                 <span>{COMPANY_DATA.address.street}, {COMPANY_DATA.address.commune}, Santiago</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-amber-accent shrink-0" />
-                <a href={`tel:${COMPANY_DATA.contact.phoneRaw}`} className="hover:text-amber-accent transition-colors">
-                  {COMPANY_DATA.contact.phoneDisplay}
-                </a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-amber-accent shrink-0" />

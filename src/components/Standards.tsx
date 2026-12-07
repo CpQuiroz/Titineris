@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Award, FileText, CheckCircle2, Phone, ArrowRight, UserCheck } from 'lucide-react';
+import { ShieldCheck, Award, FileText, CheckCircle2, Calculator, ArrowRight, UserCheck } from 'lucide-react';
 import { COMPANY_DATA } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
 import { asset } from '../utils/assets';
@@ -41,14 +41,14 @@ export const Standards: React.FC = () => {
       title: "Estiba & Trincaje Certificado",
       desc: "Sujeción milimétrica de vigas sobredimensionadas, celosías de maestranza y contenedores mediante piñas twist-lock reglamentarias y cadenas Grado 70.",
       tag: "Seguridad de Carga",
-      image: "/truck-steel-maestranza.jpg"
+      image: "/real-truck-izaje-faena.jpg"
     },
     {
       number: "03",
       title: "Trato Directo & Monitoreo 24/7",
       desc: "Contacto permanente y sin intermediarios entre el mandante y el transportista. Sabes exactamente dónde viaja tu carga en todo momento.",
       tag: "Comunicación Ágil",
-      image: "/truck-logistics-hub.jpg"
+      image: "/real-truck-bins-perfil.jpg"
     }
   ];
 
@@ -184,18 +184,18 @@ export const Standards: React.FC = () => {
                 rel="noopener noreferrer"
                 className="group inline-flex items-center justify-between gap-4 px-7 py-4 rounded-full bg-white hover:bg-slate-100 text-slate-950 font-bold text-base transition-all shadow-xl hover:scale-[1.02]"
               >
-                <span>Cotizar al WhatsApp ({COMPANY_DATA.contact.phoneDisplay})</span>
+                <span>Cotizar por WhatsApp</span>
                 <div className="w-8 h-8 rounded-full bg-whatsapp-green text-white flex items-center justify-center">
                   <ArrowRight className="w-4 h-4" />
                 </div>
               </a>
 
               <a
-                href={`tel:${COMPANY_DATA.contact.phoneRaw}`}
+                href="#cotizador"
                 className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-slate-900/90 hover:bg-slate-800 text-white font-bold text-sm border border-slate-700 backdrop-blur-sm transition-all"
               >
-                <Phone className="w-4 h-4 text-amber-accent fill-current" />
-                <span>Llamada Inmediata</span>
+                <Calculator className="w-4 h-4 text-amber-accent" />
+                <span>Cotizar en Línea</span>
               </a>
             </div>
 

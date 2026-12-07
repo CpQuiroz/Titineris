@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <title>Brochure Comercial - Transportes Itineris SpA</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      font-size: 9.5pt;
+      line-height: 1.42;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 10mm 12mm;
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* ================= PAGE 1 ================= */
+    .hero-card {
+      background: linear-gradient(135deg, #070a11 0%, #0f172a 55%, #1e3a8a 100%);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 10px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: #ffffff;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .brand-title {
+      font-size: 15pt;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: #f59e0b;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .dossier-pill {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+      font-size: 7.5pt;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .hero-h1 {
+      font-size: 16.5pt;
+      font-weight: 900;
+      line-height: 1.14;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+      letter-spacing: -0.2px;
+    }
+
+    .hero-h1 span {
+      color: #f59e0b;
+    }
+
+    .hero-desc {
+      font-size: 8.6pt;
+      color: #e2e8f0;
+      line-height: 1.45;
+      margin-bottom: 9px;
+    }
+
+    .hero-contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 8pt;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .hero-chip {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .hero-chip strong {
+      color: #fbbf24;
+    }
+
+    .hero-photo-wrap {
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      height: 155px;
+      background: #0f172a;
+    }
+
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    .kpi-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid #1e3a8a;
+      border-radius: 8px;
+      padding: 8px 9px;
+    }
+
+    .kpi-box.accent {
+      border-top-color: #f59e0b;
+    }
+
+    .kpi-val {
+      font-size: 13pt;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+
+    .kpi-val span {
+      color: #1e3a8a;
+      font-size: 9pt;
+    }
+
+    .kpi-label {
+      font-size: 7.8pt;
+      font-weight: 800;
+      color: #1e293b;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    .kpi-sub {
+      font-size: 7pt;
+      color: #475569;
+      margin-top: 1px;
+      line-height: 1.28;
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      font-size: 11.5pt;
+      font-weight: 900;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .sec-title span {
+      color: #1e3a8a;
+    }
+
+    .sec-kicker {
+      font-size: 7.5pt;
+      font-weight: 800;
+      color: #d97706;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    /* Services 2x2 Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .srv-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .srv-img {
+      height: 108px;
+      position: relative;
+      overflow: hidden;
+      background: #0f172a;
+    }
+
+    .srv-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+    }
+
+    .srv-tag {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #fbbf24;
+      font-size: 6.8pt;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .srv-body {
+      padding: 8px 10px;
+      flex: 1;
+    }
+
+    .srv-title {
+      font-size: 9.8pt;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+
+    .srv-desc {
+      font-size: 7.8pt;
+      color: #334155;
+      margin-bottom: 5px;
+      line-height: 1.35;
+    }
+
+    .srv-list {
+      list-style: none;
+      font-size: 7.4pt;
+      color: #1e293b;
+    }
+
+    .srv-list li {
+      padding-left: 11px;
+      position: relative;
+      margin-bottom: 2px;
+      line-height: 1.28;
+    }
+
+    .srv-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #059669;
+      font-weight: 900;
+    }
+
+    .page-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 5px;
+      font-size: 7.2pt;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    .page-foot strong {
+      color: #0f172a;
+    }
+
+    /* ================= PAGE 2 ================= */
+    .p2-header-bar {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .p2-header-bar .left {
+      font-size: 9pt;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .p2-header-bar .left span {
+      color: #f59e0b;
+    }
+
+    .p2-header-bar .right {
+      font-size: 7.8pt;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
+    .panel.dark {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #1e293b;
+    }
+
+    .panel-title {
+      font-size: 9.2pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: #1e3a8a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+
+    .panel.dark .panel-title {
+      color: #fbbf24;
+      border-bottom-color: #334155;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 7.8pt;
+      padding: 3.5px 0;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-k {
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .spec-v {
+      color: #0f172a;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .check-list {
+      list-style: none;
+      font-size: 7.8pt;
+    }
+
+    .check-list li {
+      padding-left: 14px;
+      position: relative;
+      margin-bottom: 4.5px;
+      line-height: 1.32;
+      color: #e2e8f0;
+    }
+
+    .check-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: #f59e0b;
+      font-weight: 900;
+    }
+
+    /* Coverage Grid */
+    .cov-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+    }
+
+    .cov-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 3px solid #f59e0b;
+      border-radius: 7px;
+      padding: 7px 8px;
+    }
+
+    .cov-name {
+      font-size: 8pt;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .cov-desc {
+      font-size: 6.9pt;
+      color: #475569;
+      line-height: 1.28;
+    }
+
+    /* Experience Block */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+    }
+
+    .featured-case {
+      border: 1.5px solid #f59e0b;
+      background: #fffbeb;
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
+    .case-badge {
+      display: inline-block;
+      background: #d97706;
+      color: #ffffff;
+      font-size: 6.8pt;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .case-title {
+      font-size: 10pt;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .case-sub {
+      font-size: 7.4pt;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+
+    .case-desc {
+      font-size: 7.7pt;
+      color: #1e293b;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .case-quote {
+      background: #ffffff;
+      border-left: 3px solid #1e3a8a;
+      padding: 6px 8px;
+      font-size: 7.5pt;
+      font-style: italic;
+      color: #334155;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .sectors-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sector-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      flex: 1;
+    }
+
+    .sector-tag {
+      font-size: 6.8pt;
+      font-weight: 800;
+      color: #1e3a8a;
+      text-transform: uppercase;
+    }
+
+    .sector-title {
+      font-size: 8.6pt;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 1px 0 2px;
+    }
+
+    .sector-desc {
+      font-size: 7.3pt;
+      color: #475569;
+      line-height: 1.3;
+    }
+
+    /* Closing CTA & Supplier Box */
+    .cta-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      border-radius: 11px;
+      padding: 12px 15px;
+      color: #ffffff;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .cta-title {
+      font-size: 12pt;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .cta-title span {
+      color: #fbbf24;
+    }
+
+    .cta-text {
+      font-size: 7.8pt;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+      line-height: 1.38;
+    }
+
+    .cta-phone-box {
+      display: inline-block;
+      background: #25d366;
+      color: #070a11;
+      font-weight: 900;
+      font-size: 10pt;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .supplier-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 7.5pt;
+      line-height: 1.45;
+    }
+
+    .supplier-card h4 {
+      font-size: 7.8pt;
+      text-transform: uppercase;
+      color: #fbbf24;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PÁGINA 1 ==================== -->
+  <div class="page">
+    <div>
+      <!-- Portada / Hero Banner -->
+      <div class="hero-card">
+        <div class="hero-top">
+          <div class="brand-block">
+            <img src="../public/itineris-logo-brand.jpg" alt="Transportes Itineris SpA" class="brand-logo" />
+            <div>
+              <div class="brand-title">TRANSPORTES ITINERIS SpA</div>
+              <div class="brand-sub">Carga Pesada • Maestranzas • Contenedores</div>
+            </div>
+          </div>
+          <div class="dossier-pill">Dossier Comercial • RUT 77.804.471-4</div>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-h1">
+              Transporte de <span>Carga Pesada</span>, Estructuras y Contenedores en Todo Chile
+            </h1>
+            <p class="hero-desc">
+              Flota propia de tractocamiones Heavy-Duty con ramplas planas reforzadas. Operamos con amarras certificadas, trato directo sin intermediarios y puntualidad crítica para no detener sus cuadrillas ni obras.
+            </p>
+            <div class="hero-contact-strip">
+              <div class="hero-chip">WhatsApp: <strong>+56 9 9141 5495</strong></div>
+              <div class="hero-chip">Base: <strong>La Cisterna, Santiago</strong></div>
+              <div class="hero-chip">Web: <strong>www.transportesitineris.cl</strong></div>
+            </div>
+          </div>
+          <div class="hero-photo-wrap">
+            <img src="../public/truck-fleet-heavy.jpg" alt="Flota de Tractocamiones Transportes Itineris" />
+          </div>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-box accent">
+          <div class="kpi-val">28 <span>Ton</span></div>
+          <div class="kpi-label">Capacidad por Unidad</div>
+          <div class="kpi-sub">Ramplas planas heavy-duty reforzadas para carga pesada y larga.</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">100<span>%</span></div>
+          <div class="kpi-label">Amarras Grado 70</div>
+          <div class="kpi-sub">Cadenas certificadas, fajas de alta tracción y piñas twist-lock.</div>
+        </div>
+        <div class="kpi-box accent">
+          <div class="kpi-val">24/7</div>
+          <div class="kpi-label">Trato Directo en Ruta</div>
+          <div class="kpi-sub">Comunicación directa con el transportista y coordinación con grúa.</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">RUT</div>
+          <div class="kpi-label">Facturación Formal</div>
+          <div class="kpi-sub">Empresa formalizada (77.804.471-4) para faenas y constructoras.</div>
+        </div>
+      </div>
+
+      <!-- Servicios -->
+      <div class="sec-head" style="margin-top: 6px;">
+        <div class="sec-title">Servicios Especializados <span>por Carretera</span></div>
+        <div class="sec-kicker">Soluciones B2B para Industria y Construcción</div>
+      </div>
+
+      <div class="services-grid">
+        <div class="srv-card">
+          <div class="srv-img">
+            <img src="../public/truck-steel-maestranza.jpg" alt="Estructuras Metálicas y Vigas" />
+            <span class="srv-tag">Especialidad Maestranzas</span>
+          </div>
+          <div class="srv-body">
+            <div class="srv-title">Estructuras Metálicas &amp; Vigas</div>
+            <p class="srv-desc">Traslado seguro de vigas, celosías, perfiles, galpones desarmados y piezas de maestranza a faena.</p>
+            <ul class="srv-list">
+              <li>Amarre técnico con cadenas Grado 70 y fajas certificadas</li>
+              <li>Coordinación directa con la grúa de carga y descarga</li>
+              <li>Puntualidad estricta para no detener cuadrillas de montaje</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="srv-card">
+          <div class="srv-img">
+            <img src="../public/truck-container-highway.jpg" alt="Transporte de Contenedores" />
+            <span class="srv-tag">Logística Segura</span>
+          </div>
+          <div class="srv-body">
+            <div class="srv-title">Transporte de Contenedores 20' y 40'</div>
+            <p class="srv-desc">Movilización de módulos habitacionales, bodegas marítimas y contenedores secos desde puertos o bodegas.</p>
+            <ul class="srv-list">
+              <li>Fijación mediante piñas twist-lock reglamentarias</li>
+              <li>Retiro y entrega coordinada en parques logísticos y obras</li>
+              <li>Disponibilidad para viajes programados e interurbanos</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="srv-card">
+          <div class="srv-img">
+            <img src="../public/truck-highway-route.jpg" alt="Cargas Generales y Fletes Directos" />
+            <span class="srv-tag">Carga Directa</span>
+          </div>
+          <div class="srv-body">
+            <div class="srv-title">Cargas Generales &amp; Fletes Directos</div>
+            <p class="srv-desc">Pallets, insumos de construcción, moldajes, maquinaria liviana, madera y bultos industriales en volumen.</p>
+            <ul class="srv-list">
+              <li>Transporte punto a punto sin transbordos innecesarios</li>
+              <li>Encarpado impermeable y protección de esquinas</li>
+              <li>Facturación inmediata con RUT empresa (77.804.471-4)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="srv-card">
+          <div class="srv-img">
+            <img src="../public/truck-logistics-hub.jpg" alt="Logística Industrial y Faenas" />
+            <span class="srv-tag">Cobertura Nacional</span>
+          </div>
+          <div class="srv-body">
+            <div class="srv-title">Logística Industrial &amp; Faenas</div>
+            <p class="srv-desc">Despacho programado a centros de distribución, parques industriales, obras viales y faenas mineras.</p>
+            <ul class="srv-list">
+              <li>Despacho ágil desde base en La Cisterna a ejes troncales</li>
+              <li>Seguros de carga vigentes para ingreso a faenas exigentes</li>
+              <li>Reporte de posición y hora estimada de llegada en ruta</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-foot">
+      <span><strong>Transportes Itineris SpA</strong> • Perú 0926, La Cisterna, Santiago</span>
+      <span>Cotizaciones Directas: <strong>+56 9 9141 5495</strong> • contacto@transportesitineris.cl</span>
+      <span>Página 1 de 2</span>
+    </div>
+  </div>
+
+  <!-- ==================== PÁGINA 2 ==================== -->
+  <div class="page">
+    <div>
+      <!-- Top Bar Page 2 -->
+      <div class="p2-header-bar">
+        <div class="left">TRANSPORTES <span>ITINERIS SpA</span> • CAPACIDAD OPERATIVA &amp; RESPALDO</div>
+        <div class="right">RUT 77.804.471-4 • www.transportesitineris.cl</div>
+      </div>
+
+      <!-- Flota y Estándares -->
+      <div class="sec-head" style="margin-top: 10px;">
+        <div class="sec-title">Flota Propia Heavy-Duty <span>&amp; Estándares de Seguridad</span></div>
+        <div class="sec-kicker">Ingreso Expedito a Faenas y Obras</div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-title">Especificaciones Técnicas de la Flota</div>
+          <div class="spec-row"><span class="spec-k">Configuración:</span><span class="spec-v">Tractocamiones Heavy-Duty</span></div>
+          <div class="spec-row"><span class="spec-k">Motorización:</span><span class="spec-v">Motores Cummins Heavy-Duty</span></div>
+          <div class="spec-row"><span class="spec-k">Capacidad Máxima:</span><span class="spec-v">Hasta 28 Toneladas por unidad</span></div>
+          <div class="spec-row"><span class="spec-k">Semirremolques:</span><span class="spec-v">Ramplas planas multipropósito</span></div>
+          <div class="spec-row"><span class="spec-k">Sujeción Contenedores:</span><span class="spec-v">Piñas twist-lock reglamentarias</span></div>
+          <div class="spec-row"><span class="spec-k">Trincaje Estructuras:</span><span class="spec-v">Cadenas Grado 70 &amp; fajas certificadas</span></div>
+          <div class="spec-row"><span class="spec-k">Despacho Simultáneo:</span><span class="spec-v">Capacidad multi-unidad programada</span></div>
+        </div>
+
+        <div class="panel dark">
+          <div class="panel-title">Seguridad, Cumplimiento &amp; Documentación</div>
+          <ul class="check-list">
+            <li><strong>Seguros de Carga Vigentes:</strong> Cobertura activa para transporte industrial, maestranzas y faenas mineras.</li>
+            <li><strong>Conductores Profesionales A5:</strong> Licencia profesional vigente y exámenes ocupacionales de altura al día.</li>
+            <li><strong>Mantenimiento Preventivo Continuo:</strong> Revisiones técnicas y chequeos mecánicos al día para cero detenciones en ruta.</li>
+            <li><strong>Estiba y Cuidado de Piezas:</strong> Uso de protectores, madera de apoyo y tensión controlada para no deformar estructuras.</li>
+            <li><strong>Comunicación Sin Intermediarios:</strong> Trato directo con el transportista antes, durante y después de la descarga.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Cobertura -->
+      <div class="sec-head" style="margin-top: 12px;">
+        <div class="sec-title">Cobertura Nacional <span>desde La Cisterna</span></div>
+        <div class="sec-kicker">Acceso Inmediato a Ruta 5, Vespucio Sur, Ruta 68 y 78</div>
+      </div>
+
+      <div class="cov-grid">
+        <div class="cov-card">
+          <div class="cov-name">Región Metropolitana</div>
+          <div class="cov-desc">Base central en La Cisterna. Cobertura ágil a San Bernardo, Maipú, Quilicura y todo Santiago.</div>
+        </div>
+        <div class="cov-card">
+          <div class="cov-name">Valparaíso &amp; Litoral</div>
+          <div class="cov-desc">Conexión directa vía Ruta 68 y 78 hacia terminales de San Antonio y Valparaíso.</div>
+        </div>
+        <div class="cov-card">
+          <div class="cov-name">O'Higgins &amp; Maule</div>
+          <div class="cov-desc">Atención frecuente a Rancagua, Cachapoal, San Fernando, Curicó y Talca.</div>
+        </div>
+        <div class="cov-card">
+          <div class="cov-name">Norte Chico &amp; Grande</div>
+          <div class="cov-desc">Despachos a Coquimbo, La Serena, Copiapó y faenas del norte en Antofagasta.</div>
+        </div>
+        <div class="cov-card">
+          <div class="cov-name">Zona Sur</div>
+          <div class="cov-desc">Traslados interurbanos hacia Biobío, Ñuble, La Araucanía y Los Lagos.</div>
+        </div>
+      </div>
+
+      <!-- Experiencia y Clientes -->
+      <div class="sec-head" style="margin-top: 12px;">
+        <div class="sec-title">Experiencia Comprobada <span>en Terreno</span></div>
+        <div class="sec-kicker">Respaldo para Empresas y Contratistas</div>
+      </div>
+
+      <div class="exp-grid">
+        <div class="featured-case">
+          <span class="case-badge">Caso Destacado • Maestranza</span>
+          <div class="case-title">Maestranza Cachapoal</div>
+          <div class="case-sub">Rancagua / Región de O'Higgins y Santiago • Estructuras Metálicas</div>
+          <p class="case-desc">
+            Transporte recurrente de vigas estructurales de gran envergadura, perfiles pesados y celosías soldadas desde talleres de maestranza hacia faenas de montaje industrial y construcción.
+          </p>
+          <div class="case-quote">
+            “La coordinación directa y el cuidado en el amarre de las estructuras nos asegura llegar a faena sin deformaciones ni retrasos con las grúas de montaje.”
+          </div>
+        </div>
+
+        <div class="sectors-stack">
+          <div class="sector-card">
+            <div class="sector-tag">Sector Construcción</div>
+            <div class="sector-title">Empresas Constructoras &amp; Contratistas</div>
+            <div class="sector-desc">Despacho puntual de perfiles de acero, moldajes, materiales pesados y módulos habitacionales para obras civiles en Santiago, Litoral y Zona Central.</div>
+          </div>
+          <div class="sector-card">
+            <div class="sector-tag">Logística de Carga</div>
+            <div class="sector-title">Bodegas &amp; Parques Industriales</div>
+            <div class="sector-desc">Traslado de contenedores marítimos secos y carga palletizada entre San Antonio, Valparaíso, centros de distribución en San Bernardo y clientes finales.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cierre CTA + Ficha de Proveedor -->
+      <div class="cta-banner" style="margin-top: 12px;">
+        <div>
+          <div class="cta-title">¿Listo para Cotizar o <span>Dar de Alta</span> a Itineris?</div>
+          <p class="cta-text">
+            Envíanos origen, destino, tipo de carga y peso estimado. Respondemos de forma directa para coordinar tu próximo flete programado o de urgencia.
+          </p>
+          <div class="cta-phone-box">WhatsApp y Llamadas: +56 9 9141 5495</div>
+        </div>
+        <div class="supplier-card">
+          <h4>Datos para Alta de Proveedor</h4>
+          <div><strong>Razón Social:</strong> Transportes Itineris SpA</div>
+          <div><strong>RUT:</strong> 77.804.471-4</div>
+          <div><strong>Giro:</strong> Transporte de carga por carretera</div>
+          <div><strong>Dirección:</strong> Perú 0926, La Cisterna, Santiago</div>
+          <div><strong>Correo:</strong> contacto@transportesitineris.cl</div>
+          <div><strong>Horario:</strong> Lun–Vie 08:00–19:00 | Sáb 08:30–14:00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-foot">
+      <span><strong>Transportes Itineris SpA</strong> • Fletes y Carga Pesada en Chile</span>
+      <span>www.transportesitineris.cl • +56 9 9141 5495</span>
+      <span>Página 2 de 2</span>
+    </div>
+  </div>
+
+</body>
+</html>

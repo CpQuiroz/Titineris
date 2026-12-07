@@ -24,7 +24,7 @@ export const TrustBar: React.FC = () => {
       unit: "",
       prefix: "Monitoreo",
       title: "Trato Directo y Puntual",
-      description: "Comunicación telefónica y WhatsApp directa con el transportista en ruta.",
+      description: "Comunicación directa por WhatsApp con el transportista en ruta.",
       pattern: "dots"
     },
     {

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, MapPin, ArrowRight, ShieldCheck, Truck } from 'lucide-react';
+import { MapPin, ArrowRight, ShieldCheck, Truck, Calculator } from 'lucide-react';
 import { COMPANY_DATA } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
 import { asset } from '../utils/assets';
@@ -7,28 +7,32 @@ import { asset } from '../utils/assets';
 export const Hero: React.FC = () => {
   const heroScenes = [
     {
-      id: 'fleet',
-      image: '/truck-fleet-heavy.jpg',
-      label: 'Flota Propia Heavy-Duty',
-      subtitle: 'Tractocamiones de alto tonelaje con ramplas planas hasta 28 toneladas por unidad'
+      id: 'faena-ferroviaria',
+      image: '/real-truck-ferroviario-grua.jpg',
+      isReal: true,
+      label: 'Operación Real en Faena',
+      subtitle: 'Tractocamión International con rampla plana en carga pesada de infraestructura con grúa'
+    },
+    {
+      id: 'agro-bins',
+      image: '/real-truck-bins-campo.jpg',
+      isReal: true,
+      label: 'Carga Agroindustrial & Bins',
+      subtitle: 'Traslado de alto volumen en rampla plana directo desde predios y centros productivos'
     },
     {
       id: 'maestranza',
       image: '/truck-steel-maestranza.jpg',
+      isReal: false,
       label: 'Carga en Maestranza',
       subtitle: 'Vigas estructurales y perfiles pesados amarrados con cadenas G70'
     },
     {
       id: 'container',
       image: '/truck-container-highway.jpg',
+      isReal: false,
       label: 'Contenedor Marítimo',
       subtitle: 'Módulos de 20 y 40 pies con piñas twist-lock reglamentarias'
-    },
-    {
-      id: 'highway',
-      image: '/truck-highway-route.jpg',
-      label: 'En Carretera Central',
-      subtitle: 'Tránsito interurbano y regional con puntualidad de faena'
     }
   ];
 
@@ -50,7 +54,7 @@ export const Hero: React.FC = () => {
           <img
             src={asset(scene.image)}
             alt={scene.label}
-            className="w-full h-full object-cover object-[65%_center]"
+            className="w-full h-full object-cover object-center"
           />
         </div>
       ))}
@@ -117,11 +121,11 @@ export const Hero: React.FC = () => {
               </a>
 
               <a
-                href={`tel:${COMPANY_DATA.contact.phoneRaw}`}
+                href="#cotizador"
                 className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-slate-900/80 hover:bg-slate-800 text-white font-bold text-sm border border-slate-700 backdrop-blur-md transition-all duration-200 hover:scale-[1.02]"
               >
-                <Phone className="w-4 h-4 text-amber-accent fill-current" />
-                <span>{COMPANY_DATA.contact.phoneDisplay}</span>
+                <Calculator className="w-4 h-4 text-amber-accent" />
+                <span>Cotizar en Línea</span>
               </a>
             </div>
 
@@ -149,7 +153,7 @@ export const Hero: React.FC = () => {
 
                 <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-slate-700/70 text-[10px] font-mono font-bold text-amber-accent uppercase tracking-wider inline-flex items-center gap-1.5">
                   <Truck className="w-3.5 h-3.5" />
-                  Fotografía Operativa
+                  {activeScene.isReal ? 'Foto Real en Terreno' : 'Fotografía Operativa'}
                 </span>
                 <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-600/90 text-white shadow">
                   Flota Operativa

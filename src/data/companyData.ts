@@ -77,7 +77,7 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "cargas-generales",
     title: "Cargas Generales & Fletes",
-    shortDesc: "Pallets, insumos de construcción, maquinaria liviana, madera y bultos comerciales en volumen.",
+    shortDesc: "Pallets, bins agroindustriales, insumos de construcción, maquinaria liviana, madera y bultos comerciales en volumen.",
     fullDesc: "Transporte directo punto a punto sin transbordos innecesarios. Su carga viaja protegida y con contacto directo en todo momento con el transportista.",
     features: [
       "Trato directo sin intermediarios ni pérdidas de tiempo",
@@ -86,7 +86,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     tag: "Carga Directa",
     iconName: "Truck",
-    image: "/truck-heavy-freight.jpg"
+    image: "/real-truck-bins-campo.jpg"
   },
   {
     id: "logistica-faena",
@@ -100,7 +100,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     tag: "Cobertura Nacional",
     iconName: "Truck",
-    image: "/truck-logistics-hub.jpg"
+    image: "/real-truck-ferroviario-grua.jpg"
   }
 ];
 

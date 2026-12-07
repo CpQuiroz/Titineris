@@ -9,37 +9,57 @@ export const Fleet: React.FC = () => {
 
   const gallery = [
     {
-      src: '/truck-fleet-heavy.jpg',
-      title: 'Tractocamiones Heavy-Duty',
-      category: 'Flota Pesada',
-      subtitle: 'Unidades de alto tonelaje con motorización Cummins Heavy-Duty, alta tracción y mantenciones al día.'
+      src: '/real-truck-ferroviario-grua.jpg',
+      isReal: true,
+      title: 'Carga Pesada en Faena Ferroviaria',
+      category: 'Faena Real',
+      subtitle: 'Tractocamión International con rampla plana en operación real de carga de durmientes de hormigón con grúa articulada.'
+    },
+    {
+      src: '/real-truck-izaje-faena.jpg',
+      isReal: true,
+      title: 'Izaje y Trincaje en Terreno',
+      category: 'Estiba Real',
+      subtitle: 'Maniobra de carga con grúa y sujeción con fajas de alta resistencia en terreno con personal equipado.'
+    },
+    {
+      src: '/real-truck-bins-campo.jpg',
+      isReal: true,
+      title: 'Transporte de Bins y Carga Agroindustrial',
+      category: 'Agroindustria',
+      subtitle: 'Rampla plana cargada a capacidad completa en faena agrícola y retiro directo en campo.'
+    },
+    {
+      src: '/real-truck-bins-perfil.jpg',
+      isReal: true,
+      title: 'Tractocamión International 9200i en Ruta',
+      category: 'Unidad Propia',
+      subtitle: 'Equipo pesado propio de Transportes Itineris operando en caminos rurales e interurbanos.'
     },
     {
       src: '/truck-steel-maestranza.jpg',
+      isReal: false,
       title: 'Carga de Estructuras & Vigas',
       category: 'Maestranzas',
       subtitle: 'Operación en patio metalúrgico con trincaje de cadenas Grado 70 certificadas.'
     },
     {
       src: '/truck-container-highway.jpg',
+      isReal: false,
       title: 'Transporte de Contenedores 40ft',
       category: 'Contenedores',
       subtitle: 'En carretera central con fijaciones twist-lock reglamentarias para contenedores y módulos.'
     },
     {
-      src: '/truck-highway-route.jpg',
-      title: 'Tránsito en Carretera Central',
-      category: 'En Ruta',
-      subtitle: 'Velocidad de crucero controlada, cumplimiento estricto de itinerario y puntualidad.'
-    },
-    {
       src: '/truck-logistics-hub.jpg',
+      isReal: false,
       title: 'Logística en Centro de Distribución',
       category: 'Logística',
       subtitle: 'Acceso y maniobras ágiles en andenes de carga de Santiago y regiones.'
     },
     {
       src: '/truck-container-port.jpg',
+      isReal: false,
       title: 'Operación y Retiro Portuario',
       category: 'Puertos',
       subtitle: 'Conexión continua con terminales de Valparaíso, San Antonio y puertos secos.'
@@ -88,9 +108,15 @@ export const Fleet: React.FC = () => {
                 {currentPhoto.category}
               </div>
 
+              {currentPhoto.isReal && (
+                <div className="absolute top-4 right-4 bg-emerald-600/90 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow">
+                  Foto Real
+                </div>
+              )}
+
               <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 text-white space-y-1">
                 <span className="text-xs font-mono font-bold text-amber-accent uppercase tracking-wider block">
-                  Foto {activeIndex + 1} de {gallery.length} • Operaciones en Terreno
+                  Foto {activeIndex + 1} de {gallery.length} • {currentPhoto.isReal ? 'Foto Real en Terreno' : 'Operaciones en Terreno'}
                 </span>
                 <h3 className="text-lg sm:text-xl font-heading font-bold text-white">
                   {currentPhoto.title}
@@ -101,8 +127,8 @@ export const Fleet: React.FC = () => {
               </div>
             </div>
 
-            {/* Gallery Thumbnails Grid (All 6 Transport Views) */}
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+            {/* Gallery Thumbnails Grid (All 8 Transport Views) */}
+            <div className="grid grid-cols-4 gap-2.5">
               {gallery.map((photo, idx) => (
                 <button
                   key={idx}
