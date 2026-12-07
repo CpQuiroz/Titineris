@@ -6,7 +6,7 @@ import { asset } from '../utils/assets';
 
 export const Footer: React.FC = () => {
   return (
-    <footer id="contacto" className="bg-industrial-950 border-t border-industrial-800 text-slate-300 pt-16 pb-12">
+    <footer id="contacto" className="bg-industrial-950 border-t border-industrial-800 text-slate-300 pt-16 pb-24 sm:pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-industrial-800">

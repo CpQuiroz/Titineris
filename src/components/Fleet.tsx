@@ -9,7 +9,7 @@ export const Fleet: React.FC = () => {
 
   const gallery = [
     {
-      src: '/hero-light.jpg',
+      src: '/truck-fleet-heavy.jpg',
       title: 'Tractocamiones Heavy-Duty',
       category: 'Flota Pesada',
       subtitle: 'Unidades de alto tonelaje con motorización Cummins Heavy-Duty, alta tracción y mantenciones al día.'
@@ -17,31 +17,31 @@ export const Fleet: React.FC = () => {
     {
       src: '/truck-steel-maestranza.jpg',
       title: 'Carga de Estructuras & Vigas',
-      category: 'Especialidad Maestranza',
+      category: 'Maestranzas',
       subtitle: 'Operación en patio metalúrgico con trincaje de cadenas Grado 70 certificadas.'
     },
     {
       src: '/truck-container-highway.jpg',
       title: 'Transporte de Contenedores 40ft',
-      category: 'Carga Marítima',
+      category: 'Contenedores',
       subtitle: 'En carretera central con fijaciones twist-lock reglamentarias para contenedores y módulos.'
     },
     {
       src: '/truck-highway-route.jpg',
       title: 'Tránsito en Carretera Central',
-      category: 'Ruta Interurbana',
+      category: 'En Ruta',
       subtitle: 'Velocidad de crucero controlada, cumplimiento estricto de itinerario y puntualidad.'
     },
     {
       src: '/truck-logistics-hub.jpg',
       title: 'Logística en Centro de Distribución',
-      category: 'Parques Logísticos',
+      category: 'Logística',
       subtitle: 'Acceso y maniobras ágiles en andenes de carga de Santiago y regiones.'
     },
     {
       src: '/truck-container-port.jpg',
       title: 'Operación y Retiro Portuario',
-      category: 'Terminales & Puertos',
+      category: 'Puertos',
       subtitle: 'Conexión continua con terminales de Valparaíso, San Antonio y puertos secos.'
     }
   ];
@@ -50,7 +50,7 @@ export const Fleet: React.FC = () => {
   const currentPhoto = gallery[activeIndex];
 
   return (
-    <section id="flota" className="py-24 bg-slate-50 dark:bg-industrial-900 border-t border-slate-200 dark:border-industrial-800 relative overflow-hidden transition-colors duration-200">
+    <section id="flota" className="py-16 sm:py-24 bg-slate-50 dark:bg-industrial-900 border-t border-slate-200 dark:border-industrial-800 relative overflow-hidden transition-colors duration-200">
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         
@@ -82,7 +82,7 @@ export const Fleet: React.FC = () => {
               />
               
               {/* Overlay with info */}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent pointer-events-none" />
               
               <div className="absolute top-4 left-4 bg-blue-950/80 backdrop-blur-md border border-blue-400/30 text-amber-accent px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider">
                 {currentPhoto.category}
@@ -148,11 +148,11 @@ export const Fleet: React.FC = () => {
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-industrial-900 border border-slate-200 dark:border-industrial-800">
                   <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-semibold">Capacidad de Carga</span>
-                  <strong className="text-base font-heading font-bold text-slate-900 dark:text-white">Hasta 28 Ton / Unidad</strong>
+                  <strong className="text-sm sm:text-base font-heading font-bold text-slate-900 dark:text-white">Hasta 28 Ton / Unidad</strong>
                 </div>
                 <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-industrial-900 border border-slate-200 dark:border-industrial-800">
                   <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase font-semibold">Motorización</span>
-                  <strong className="text-base font-heading font-bold text-slate-900 dark:text-white">Cummins Heavy-Duty</strong>
+                  <strong className="text-sm sm:text-base font-heading font-bold text-slate-900 dark:text-white">Cummins Heavy-Duty</strong>
                 </div>
               </div>
 

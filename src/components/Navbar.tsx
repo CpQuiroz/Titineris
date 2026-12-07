@@ -18,33 +18,31 @@ export const Navbar: React.FC = () => {
   }, []);
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled 
-        ? 'dark:bg-industrial-950/95 bg-white/95 backdrop-blur-md dark:border-industrial-800 border-slate-200 shadow-md py-3' 
-        : 'dark:bg-gradient-to-b dark:from-industrial-950/90 dark:to-transparent bg-gradient-to-b from-white/95 to-transparent py-4'
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 dark:bg-industrial-950/95 bg-white/95 backdrop-blur-md border-b dark:border-industrial-800 border-slate-200/80 ${
+      isScrolled ? 'shadow-md py-2.5' : 'shadow-sm py-3'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           
           {/* Logo & Legal info */}
-          <a href="#" className="flex items-center gap-3 group">
-            <div className="w-12 h-12 rounded-xl overflow-hidden bg-white shadow-md border border-slate-200 dark:border-industrial-700 shrink-0 p-0.5 group-hover:scale-105 transition-transform">
+          <a href="#" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl overflow-hidden bg-white shadow-md border border-slate-200 dark:border-industrial-700 shrink-0 p-0.5 group-hover:scale-105 transition-transform">
               <img
                 src={asset('/itineris-logo-brand.jpg')}
                 alt="Logo Transportes Itineris SpA"
                 className="w-full h-full object-cover scale-110"
               />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-heading text-xl sm:text-2xl font-black dark:text-white text-slate-900 tracking-wider group-hover:text-blue-900 dark:group-hover:text-amber-accent transition-colors">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <span className="font-heading text-lg sm:text-2xl font-black dark:text-white text-slate-900 tracking-wider group-hover:text-blue-900 dark:group-hover:text-amber-accent transition-colors">
                   ITINERIS
                 </span>
                 <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded dark:bg-industrial-800 bg-slate-200 dark:text-slate-300 text-slate-700 dark:border-industrial-700 border-slate-300">
                   SpA
                 </span>
               </div>
-              <p className="text-[10px] sm:text-[11px] font-bold text-orange-600 dark:text-amber-accent tracking-wider uppercase">
+              <p className="whitespace-nowrap text-[9.5px] sm:text-[11px] font-bold text-orange-600 dark:text-amber-accent tracking-wide sm:tracking-wider uppercase">
                 Transportes de Carga Pesada
               </p>
             </div>
@@ -104,7 +102,7 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* Mobile menu and toggle button */}
-          <div className="flex items-center gap-2 sm:hidden">
+          <div className="flex items-center gap-1.5 shrink-0 sm:hidden">
             <a
               href={`tel:${COMPANY_DATA.contact.phoneRaw}`}
               className="p-2 rounded-lg bg-blue-900 text-white"

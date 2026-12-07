@@ -26,7 +26,7 @@ export const Hero: React.FC = () => {
     },
     {
       id: 'fleet',
-      image: '/hero-light.jpg',
+      image: '/truck-fleet-heavy.jpg',
       label: 'Flota Heavy-Duty',
       subtitle: 'Tractocamiones de alto tonelaje con ramplas planas hasta 28 toneladas por unidad'
     }
@@ -56,7 +56,7 @@ export const Hero: React.FC = () => {
       ))}
 
       {/* Cinematic Dark Gradient Overlays (Nazar Style: heavy on the left for contrast, open on the right) */}
-      <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/40 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-slate-950/80 to-slate-950/95 lg:bg-gradient-to-r lg:from-slate-950 lg:via-slate-950/85 lg:to-slate-950/40 pointer-events-none" />
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/40 pointer-events-none" />
       
       {/* Subtle blueprint grid overlay */}
@@ -69,8 +69,8 @@ export const Hero: React.FC = () => {
           <div className="lg:col-span-8 space-y-6">
             
             {/* Top pill badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-blue-900/60 backdrop-blur-md border border-blue-400/30 text-blue-200 text-xs font-bold tracking-wider uppercase">
-              <span className="w-2 h-2 rounded-full bg-amber-accent animate-pulse" />
+            <div className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-blue-900/60 backdrop-blur-md border border-blue-400/30 text-blue-200 text-[11px] sm:text-xs font-bold tracking-wider uppercase">
+              <span className="w-2 h-2 rounded-full bg-amber-accent animate-pulse shrink-0" />
               <span>TRANSPORTES ITINERIS SpA • CHILE</span>
               <span className="text-slate-400">•</span>
               <span className="text-amber-accent font-mono">RUT 77.804.471-4</span>

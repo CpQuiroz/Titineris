@@ -87,7 +87,7 @@ export const QuoteForm: React.FC = () => {
                 <input
                   type="text"
                   required
-                  placeholder="Ej: Constructora San Cristóbal / Juan Pérez"
+                  placeholder="Ej: Maestranza / Juan Pérez"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl dark:bg-industrial-950 bg-slate-50 border dark:border-industrial-800 border-slate-300 dark:text-white text-slate-900 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors"
@@ -100,7 +100,7 @@ export const QuoteForm: React.FC = () => {
                 </label>
                 <input
                   type="text"
-                  placeholder="Ej: 15 Toneladas / 2 Contenedores 20ft"
+                  placeholder="Ej: 15 Ton / Contenedor 20ft"
                   value={formData.estimatedWeight}
                   onChange={(e) => setFormData({ ...formData, estimatedWeight: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl dark:bg-industrial-950 bg-slate-50 border dark:border-industrial-800 border-slate-300 dark:text-white text-slate-900 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors"
@@ -117,7 +117,7 @@ export const QuoteForm: React.FC = () => {
                 <input
                   type="text"
                   required
-                  placeholder="Ej: La Cisterna, Santiago / Puerto San Antonio"
+                  placeholder="Ej: La Cisterna / San Antonio"
                   value={formData.origin}
                   onChange={(e) => setFormData({ ...formData, origin: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl dark:bg-industrial-950 bg-slate-50 border dark:border-industrial-800 border-slate-300 dark:text-white text-slate-900 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors"
@@ -131,7 +131,7 @@ export const QuoteForm: React.FC = () => {
                 <input
                   type="text"
                   required
-                  placeholder="Ej: Rancagua / Faena Minera Copiapó"
+                  placeholder="Ej: Rancagua / Copiapó"
                   value={formData.destination}
                   onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl dark:bg-industrial-950 bg-slate-50 border dark:border-industrial-800 border-slate-300 dark:text-white text-slate-900 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors"
@@ -154,7 +154,7 @@ export const QuoteForm: React.FC = () => {
             </div>
 
             {/* Urgency option */}
-            <div className="flex items-center gap-6 text-xs dark:text-slate-300 text-slate-700">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs dark:text-slate-300 text-slate-700">
               <span className="font-semibold uppercase tracking-wider">Urgencia:</span>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
@@ -182,7 +182,7 @@ export const QuoteForm: React.FC = () => {
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full py-4 rounded-xl bg-whatsapp-green hover:bg-whatsapp-hover text-industrial-950 font-bold text-base flex items-center justify-center gap-3 transition-all duration-200 shadow-xl hover:shadow-whatsapp-green/20 hover:scale-[1.01]"
+                className="w-full py-4 px-4 rounded-xl bg-whatsapp-green hover:bg-whatsapp-hover text-industrial-950 font-bold text-sm sm:text-base flex items-center justify-center gap-3 transition-all duration-200 shadow-xl hover:shadow-whatsapp-green/20 hover:scale-[1.01]"
               >
                 <MessageSquare className="w-5 h-5 fill-current" />
                 <span>Enviar Cotización a WhatsApp</span>
