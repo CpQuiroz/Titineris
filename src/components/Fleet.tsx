@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Truck, ShieldCheck, Wrench, Gauge, CheckCircle } from 'lucide-react';
-import { COMPANY_DATA } from '../data/companyData';
+import { Truck, ShieldCheck, Wrench, Gauge, CheckCircle, FileDown } from 'lucide-react';
+import { COMPANY_DATA, BROCHURE_URL } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
+import { trackEvent } from '../utils/analytics';
 import { asset } from '../utils/assets';
 
 export const Fleet: React.FC = () => {
@@ -9,56 +10,56 @@ export const Fleet: React.FC = () => {
 
   const gallery = [
     {
-      src: '/real-truck-ferroviario-grua.jpg',
+      src: '/real-truck-ferroviario-grua.webp',
       isReal: true,
       title: 'Carga Pesada en Faena Ferroviaria',
       category: 'Faena Real',
       subtitle: 'Tractocamión International con rampla plana en operación real de carga de durmientes de hormigón con grúa articulada.'
     },
     {
-      src: '/real-truck-izaje-faena.jpg',
+      src: '/real-truck-izaje-faena.webp',
       isReal: true,
       title: 'Izaje y Trincaje en Terreno',
       category: 'Estiba Real',
       subtitle: 'Maniobra de carga con grúa y sujeción con fajas de alta resistencia en terreno con personal equipado.'
     },
     {
-      src: '/real-truck-bins-campo.jpg',
+      src: '/real-truck-bins-campo.webp',
       isReal: true,
       title: 'Transporte de Bins y Carga Agroindustrial',
       category: 'Agroindustria',
       subtitle: 'Rampla plana cargada a capacidad completa en faena agrícola y retiro directo en campo.'
     },
     {
-      src: '/real-truck-bins-perfil.jpg',
+      src: '/real-truck-bins-perfil.webp',
       isReal: true,
       title: 'Tractocamión International 9200i en Ruta',
       category: 'Unidad Propia',
       subtitle: 'Equipo pesado propio de Transportes Itineris operando en caminos rurales e interurbanos.'
     },
     {
-      src: '/truck-steel-maestranza.jpg',
+      src: '/truck-steel-maestranza.webp',
       isReal: false,
       title: 'Carga de Estructuras & Vigas',
       category: 'Maestranzas',
       subtitle: 'Operación en patio metalúrgico con trincaje de cadenas Grado 70 certificadas.'
     },
     {
-      src: '/truck-container-highway.jpg',
+      src: '/truck-container-highway.webp',
       isReal: false,
       title: 'Transporte de Contenedores 40ft',
       category: 'Contenedores',
       subtitle: 'En carretera central con fijaciones twist-lock reglamentarias para contenedores y módulos.'
     },
     {
-      src: '/truck-logistics-hub.jpg',
+      src: '/truck-logistics-hub.webp',
       isReal: false,
       title: 'Logística en Centro de Distribución',
       category: 'Logística',
       subtitle: 'Acceso y maniobras ágiles en andenes de carga de Santiago y regiones.'
     },
     {
-      src: '/truck-container-port.jpg',
+      src: '/truck-container-port.webp',
       isReal: false,
       title: 'Operación y Retiro Portuario',
       category: 'Puertos',
@@ -98,7 +99,9 @@ export const Fleet: React.FC = () => {
               <img
                 src={asset(currentPhoto.src)}
                 alt={currentPhoto.title}
-                className="w-full h-full object-cover transition-all duration-500 group-hover:scale-102"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.02]"
               />
               
               {/* Overlay with info */}
@@ -136,12 +139,18 @@ export const Fleet: React.FC = () => {
                   onClick={() => setActiveIndex(idx)}
                   className={`group relative rounded-xl overflow-hidden border-2 text-left transition-all aspect-[4/3] ${
                     activeIndex === idx
-                      ? 'border-blue-900 dark:border-amber-accent ring-2 ring-blue-500/40 dark:ring-amber-accent/40 scale-102'
+                      ? 'border-blue-900 dark:border-amber-accent ring-2 ring-blue-500/40 dark:ring-amber-accent/40 scale-[1.02]'
                       : 'border-slate-200 dark:border-industrial-700 opacity-70 hover:opacity-100 hover:border-slate-400'
                   }`}
                   title={photo.title}
                 >
-                  <img src={asset(photo.src)} alt={photo.title} className="w-full h-full object-cover" />
+                  <img
+                    src={asset(photo.src)}
+                    alt={photo.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
                   <div className="absolute inset-0 bg-slate-950/20 group-hover:bg-transparent transition-colors" />
                   <div className="absolute bottom-0 inset-x-0 bg-slate-950/80 p-1 text-[9px] font-bold text-white truncate text-center">
                     {photo.category}
@@ -217,15 +226,25 @@ export const Fleet: React.FC = () => {
                 ))}
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 space-y-2.5">
                 <a
                   href={generateWhatsAppLink({ details: "Consulta por disponibilidad de flota de carga pesada" })}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('click_whatsapp', { location: 'fleet' })}
                   className="w-full py-3.5 rounded-full bg-blue-900 hover:bg-blue-950 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md hover:scale-[1.01]"
                 >
                   <Wrench className="w-4 h-4 text-amber-accent" />
                   <span>Consultar Disponibilidad de Flota</span>
+                </a>
+                <a
+                  href={asset(BROCHURE_URL)}
+                  download="Brochure_Transportes_Itineris_SpA.pdf"
+                  onClick={() => trackEvent('download_brochure', { location: 'fleet' })}
+                  className="w-full py-3 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-industrial-900 dark:hover:bg-industrial-800 text-slate-800 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-2 border border-slate-200 dark:border-industrial-700 transition-all"
+                >
+                  <FileDown className="w-4 h-4 text-orange-600 dark:text-amber-accent" />
+                  <span>Descargar Brochure Corporativo (PDF)</span>
                 </a>
               </div>
 

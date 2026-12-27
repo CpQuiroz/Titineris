@@ -2,34 +2,35 @@ import React, { useState } from 'react';
 import { MapPin, ArrowRight, ShieldCheck, Truck, Calculator } from 'lucide-react';
 import { COMPANY_DATA } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
+import { trackEvent } from '../utils/analytics';
 import { asset } from '../utils/assets';
 
 export const Hero: React.FC = () => {
   const heroScenes = [
     {
       id: 'faena-ferroviaria',
-      image: '/real-truck-ferroviario-grua.jpg',
+      image: '/real-truck-ferroviario-grua.webp',
       isReal: true,
       label: 'Operación Real en Faena',
       subtitle: 'Tractocamión International con rampla plana en carga pesada de infraestructura con grúa'
     },
     {
       id: 'agro-bins',
-      image: '/real-truck-bins-campo.jpg',
+      image: '/real-truck-bins-campo.webp',
       isReal: true,
       label: 'Carga Agroindustrial & Bins',
       subtitle: 'Traslado de alto volumen en rampla plana directo desde predios y centros productivos'
     },
     {
       id: 'maestranza',
-      image: '/truck-steel-maestranza.jpg',
+      image: '/truck-steel-maestranza.webp',
       isReal: false,
       label: 'Carga en Maestranza',
       subtitle: 'Vigas estructurales y perfiles pesados amarrados con cadenas G70'
     },
     {
       id: 'container',
-      image: '/truck-container-highway.jpg',
+      image: '/truck-container-highway.webp',
       isReal: false,
       label: 'Contenedor Marítimo',
       subtitle: 'Módulos de 20 y 40 pies con piñas twist-lock reglamentarias'
@@ -37,27 +38,37 @@ export const Hero: React.FC = () => {
   ];
 
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
+  const [loadedScenes, setLoadedScenes] = useState<number[]>([0]);
   const activeScene = heroScenes[activeSceneIndex];
+
+  const handleSelectScene = (idx: number) => {
+    setActiveSceneIndex(idx);
+    setLoadedScenes((prev) => (prev.includes(idx) ? prev : [...prev, idx]));
+  };
 
   return (
     <section className="relative min-h-[92vh] flex items-center pt-28 pb-20 overflow-hidden bg-slate-950 text-white transition-colors duration-200">
       
-      {/* Dynamic Background Image with Smooth Transitions */}
-      {heroScenes.map((scene, idx) => (
-        <div
-          key={scene.id}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-            idx === activeSceneIndex ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'
-          }`}
-          style={{ transitionProperty: 'opacity, transform' }}
-        >
-          <img
-            src={asset(scene.image)}
-            alt={scene.label}
-            className="w-full h-full object-cover object-center"
-          />
-        </div>
-      ))}
+      {/* Dynamic Background Image with On-Demand Loading */}
+      {heroScenes.map((scene, idx) =>
+        loadedScenes.includes(idx) ? (
+          <div
+            key={scene.id}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+              idx === activeSceneIndex ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'
+            }`}
+            style={{ transitionProperty: 'opacity, transform' }}
+          >
+            <img
+              src={asset(scene.image)}
+              alt={scene.label}
+              decoding="async"
+              fetchPriority={idx === 0 ? 'high' : 'auto'}
+              className="w-full h-full object-cover object-center"
+            />
+          </div>
+        ) : null
+      )}
 
       {/* Cinematic Dark Gradient Overlays (Nazar Style: heavy on the left for contrast, open on the right) */}
       <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/65 to-slate-950/90 lg:bg-gradient-to-r lg:from-slate-950/90 lg:via-slate-950/60 lg:to-slate-950/20 pointer-events-none" />
@@ -112,6 +123,7 @@ export const Hero: React.FC = () => {
                 href={generateWhatsAppLink()}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('click_whatsapp', { location: 'hero' })}
                 className="group inline-flex items-center justify-between gap-4 px-6 py-4 rounded-full bg-white hover:bg-slate-100 text-slate-950 font-bold text-base transition-all duration-300 shadow-2xl hover:shadow-white/20 hover:scale-[1.02]"
               >
                 <span>Cotizar Servicio al WhatsApp</span>
@@ -147,6 +159,8 @@ export const Hero: React.FC = () => {
                 <img
                   src={asset(activeScene.image)}
                   alt={activeScene.label}
+                  decoding="async"
+                  fetchPriority="high"
                   className="w-full h-full object-cover object-center transition-all duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none" />
@@ -180,14 +194,20 @@ export const Hero: React.FC = () => {
                       <button
                         key={scene.id}
                         type="button"
-                        onClick={() => setActiveSceneIndex(idx)}
+                        onClick={() => handleSelectScene(idx)}
                         className={`relative aspect-[4/3] rounded-lg overflow-hidden border-2 transition-all ${
                           idx === activeSceneIndex
                             ? 'border-amber-accent ring-2 ring-amber-accent/40 scale-105'
                             : 'border-slate-700 opacity-60 hover:opacity-100 hover:border-slate-500'
                         }`}
                       >
-                        <img src={asset(scene.image)} alt={scene.label} className="w-full h-full object-cover" />
+                        <img
+                          src={asset(scene.image)}
+                          alt={scene.label}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover"
+                        />
                       </button>
                     ))}
                   </div>

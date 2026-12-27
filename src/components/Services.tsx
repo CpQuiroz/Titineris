@@ -2,6 +2,7 @@ import React from 'react';
 import { HardHat, Box, Truck, Check, ArrowRight } from 'lucide-react';
 import { SERVICES } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
+import { trackEvent } from '../utils/analytics';
 import { asset } from '../utils/assets';
 
 export const Services: React.FC = () => {
@@ -49,7 +50,9 @@ export const Services: React.FC = () => {
                     <img
                       src={asset(service.image)}
                       alt={service.title}
-                      className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover group-hover:scale-[1.08] transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
                     
@@ -95,6 +98,7 @@ export const Services: React.FC = () => {
                     href={generateWhatsAppLink({ cargoType: service.title })}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent('click_whatsapp', { location: 'service_card', service: service.id })}
                     className="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-full bg-white dark:bg-industrial-800 hover:bg-whatsapp-green text-slate-900 dark:text-slate-200 hover:text-white dark:hover:text-slate-950 font-bold text-xs border border-slate-200 dark:border-industrial-700 transition-all duration-200 shadow-sm group/btn"
                   >
                     <span>Cotizar este servicio</span>

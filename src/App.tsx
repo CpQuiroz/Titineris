@@ -8,6 +8,7 @@ import { Fleet } from './components/Fleet';
 import { Standards } from './components/Standards';
 import { Clients } from './components/Clients';
 import { Coverage } from './components/Coverage';
+import { FAQ } from './components/FAQ';
 import { QuoteForm } from './components/QuoteForm';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
@@ -25,6 +26,7 @@ export const App: React.FC = () => {
           <Standards />
           <Clients />
           <Coverage />
+          <FAQ />
           <QuoteForm />
         </main>
         <Footer />

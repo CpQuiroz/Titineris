@@ -41,6 +41,12 @@ export interface QuoteFormData {
   details: string;
 }
 
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export interface CompanyInfo {
   legalName: string;
   commercialName: string;

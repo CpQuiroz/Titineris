@@ -24,7 +24,7 @@ export const TrustBar: React.FC = () => {
       unit: "",
       prefix: "Monitoreo",
       title: "Trato Directo y Puntual",
-      description: "Comunicación directa por WhatsApp con el transportista en ruta.",
+      description: "Comunicación directa por WhatsApp con nuestra coordinación operativa en ruta.",
       pattern: "dots"
     },
     {
@@ -95,9 +95,9 @@ export const TrustBar: React.FC = () => {
                 )}
               </div>
 
-              <h4 className="font-heading text-base font-bold text-slate-900 dark:text-slate-100 pt-1">
+              <h3 className="font-heading text-base font-bold text-slate-900 dark:text-slate-100 pt-1">
                 {metric.title}
-              </h4>
+              </h3>
 
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 {metric.description}

@@ -2,6 +2,7 @@ import React from 'react';
 import { Building2, ShieldCheck, CheckCircle2, Quote, ArrowRight } from 'lucide-react';
 import { CLIENTS } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
+import { trackEvent } from '../utils/analytics';
 import { asset } from '../utils/assets';
 
 export const Clients: React.FC = () => {
@@ -34,8 +35,10 @@ export const Clients: React.FC = () => {
               {/* Photo of truck at maestranza */}
               <div className="lg:col-span-5 relative bg-slate-100 dark:bg-industrial-950 aspect-[4/3] lg:aspect-auto">
                 <img
-                  src={asset('/truck-steel-maestranza.jpg')}
+                  src={asset('/truck-steel-maestranza.webp')}
                   alt="Carguío de vigas en Maestranza Cachapoal - Transportes Itineris"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute top-4 left-4 bg-orange-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md uppercase tracking-wider">
@@ -99,6 +102,7 @@ export const Clients: React.FC = () => {
                     href={generateWhatsAppLink({ cargoType: "Estructuras Metálicas para Maestranza" })}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent('click_whatsapp', { location: 'clients' })}
                     className="inline-flex items-center gap-2 text-sm font-bold text-blue-900 dark:text-amber-accent hover:underline"
                   >
                     <span>¿Tienes piezas de maestranza para trasladar? Cotiza con nosotros</span>

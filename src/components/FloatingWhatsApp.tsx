@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { MessageSquare } from 'lucide-react';
 import { generateWhatsAppLink } from '../utils/whatsapp';
+import { trackEvent } from '../utils/analytics';
 
 export const FloatingWhatsApp: React.FC = () => {
   const [visibleOnMobile, setVisibleOnMobile] = useState(false);
@@ -27,6 +28,7 @@ export const FloatingWhatsApp: React.FC = () => {
         href={generateWhatsAppLink()}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackEvent('click_whatsapp', { location: 'floating_button' })}
         aria-label="Abrir chat de WhatsApp para cotizar transporte"
         className="relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-whatsapp-green text-industrial-950 shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300"
       >

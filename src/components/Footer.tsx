@@ -1,7 +1,8 @@
 import React from 'react';
-import { Mail, MapPin, Clock } from 'lucide-react';
-import { COMPANY_DATA } from '../data/companyData';
+import { Mail, MapPin, Clock, FileDown, Instagram, Facebook } from 'lucide-react';
+import { COMPANY_DATA, BROCHURE_URL } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
+import { trackEvent } from '../utils/analytics';
 import { asset } from '../utils/assets';
 
 export const Footer: React.FC = () => {
@@ -16,8 +17,10 @@ export const Footer: React.FC = () => {
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-xl overflow-hidden bg-white shadow-md border border-slate-700 shrink-0 p-0.5">
                 <img
-                  src={asset('/itineris-logo-brand.jpg')}
+                  src={asset('/itineris-logo-brand.webp')}
                   alt="Logo Transportes Itineris SpA"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover scale-110"
                 />
               </div>
@@ -53,6 +56,7 @@ export const Footer: React.FC = () => {
               <li><a href="#servicios" className="hover:text-amber-accent transition-colors">Cargas Generales & Palletizadas</a></li>
               <li><a href="#flota" className="hover:text-amber-accent transition-colors">Flota de Tractocamiones & Ramplas</a></li>
               <li><a href="#cobertura" className="hover:text-amber-accent transition-colors">Fletes Santiago y Regiones</a></li>
+              <li><a href="#preguntas" className="hover:text-amber-accent transition-colors">Preguntas Frecuentes</a></li>
             </ul>
           </div>
 
@@ -94,10 +98,42 @@ export const Footer: React.FC = () => {
               href={generateWhatsAppLink()}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('click_whatsapp', { location: 'footer' })}
               className="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg bg-whatsapp-green hover:bg-whatsapp-hover text-industrial-950 font-bold text-xs transition-colors"
             >
               <span>Abrir WhatsApp Business</span>
             </a>
+            <a
+              href={asset(BROCHURE_URL)}
+              download="Brochure_Transportes_Itineris_SpA.pdf"
+              onClick={() => trackEvent('download_brochure', { location: 'footer' })}
+              className="inline-flex items-center justify-center gap-2 w-full px-4 py-2 rounded-lg bg-industrial-900 hover:bg-industrial-800 border border-industrial-700 text-slate-200 font-semibold text-xs transition-colors"
+            >
+              <FileDown className="w-4 h-4 text-amber-accent" />
+              <span>Descargar Brochure (PDF)</span>
+            </a>
+            <div className="flex items-center gap-2.5 pt-1">
+              <a
+                href={COMPANY_DATA.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram de Transportes Itineris"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-industrial-900 hover:bg-industrial-800 border border-industrial-800 text-slate-300 hover:text-amber-accent text-[11px] font-semibold transition-colors"
+              >
+                <Instagram className="w-3.5 h-3.5" />
+                <span>Instagram</span>
+              </a>
+              <a
+                href={COMPANY_DATA.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook de Transportes Itineris"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-industrial-900 hover:bg-industrial-800 border border-industrial-800 text-slate-300 hover:text-amber-accent text-[11px] font-semibold transition-colors"
+              >
+                <Facebook className="w-3.5 h-3.5" />
+                <span>Facebook</span>
+              </a>
+            </div>
             <p className="text-[11px] text-slate-500">
               Disponibilidad para emergencias de carga y viajes programados a faenas mineras e industriales.
             </p>

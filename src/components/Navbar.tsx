@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { MessageSquare, Menu, X } from 'lucide-react';
 import { generateWhatsAppLink } from '../utils/whatsapp';
+import { trackEvent } from '../utils/analytics';
 import { ThemeToggle } from './ThemeToggle';
 import { asset } from '../utils/assets';
 
@@ -27,7 +28,7 @@ export const Navbar: React.FC = () => {
           <a href="#" className="flex items-center gap-2.5 sm:gap-3 group min-w-0 shrink-0">
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-white shadow-md border border-slate-200 dark:border-industrial-700 shrink-0 p-0.5 group-hover:scale-105 transition-transform">
               <img
-                src={asset('/itineris-logo-brand.jpg')}
+                src={asset('/itineris-logo-brand.webp')}
                 alt="Logo Transportes Itineris SpA"
                 className="w-full h-full object-cover scale-110"
               />
@@ -66,37 +67,35 @@ export const Navbar: React.FC = () => {
             </a>
           </nav>
 
-          {/* WhatsApp CTA & Theme Toggle */}
-          <div className="hidden sm:flex items-center gap-3 shrink-0">
+          {/* WhatsApp CTA, Theme Toggle & Tablet/Mobile Menu */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <a
               href={generateWhatsAppLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="whitespace-nowrap inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-whatsapp-green hover:bg-whatsapp-hover text-white dark:text-industrial-950 font-bold text-xs transition-all duration-200 shadow-md hover:scale-[1.02]"
+              onClick={() => trackEvent('click_whatsapp', { location: 'navbar' })}
+              className="hidden sm:inline-flex whitespace-nowrap items-center gap-2 px-4 py-2.5 rounded-full bg-whatsapp-green hover:bg-whatsapp-hover text-white dark:text-industrial-950 font-bold text-xs transition-all duration-200 shadow-md hover:scale-[1.02]"
             >
               <MessageSquare className="w-4 h-4 fill-current shrink-0" />
               <span>Cotizar WhatsApp</span>
             </a>
 
             <ThemeToggle />
-          </div>
 
-          {/* Mobile menu and toggle button */}
-          <div className="flex items-center gap-1.5 shrink-0 sm:hidden">
-            <ThemeToggle />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg dark:text-slate-400 text-slate-600 hover:text-slate-900 dark:hover:text-white dark:hover:bg-industrial-800 hover:bg-slate-100 focus:outline-none"
-              aria-label="Abrir menú"
+              className="lg:hidden p-2 rounded-lg dark:text-slate-400 text-slate-600 hover:text-slate-900 dark:hover:text-white dark:hover:bg-industrial-800 hover:bg-slate-100 focus:outline-none"
+              aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile dropdown */}
+        {/* Mobile & Tablet dropdown */}
         {mobileMenuOpen && (
-          <div className="sm:hidden mt-4 pb-4 pt-2 border-t dark:border-industrial-800 border-slate-200 space-y-2.5 dark:bg-industrial-950/95 bg-white/95 rounded-b-xl px-2 shadow-xl">
+          <div className="lg:hidden mt-4 pb-4 pt-2 border-t dark:border-industrial-800 border-slate-200 space-y-2.5 dark:bg-industrial-950/95 bg-white/95 rounded-b-xl px-2 shadow-xl">
             <a
               href="#servicios"
               onClick={() => setMobileMenuOpen(false)}
@@ -126,6 +125,13 @@ export const Navbar: React.FC = () => {
               Cobertura
             </a>
             <a
+              href="#preguntas"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2 rounded-md text-base font-semibold dark:text-slate-300 text-slate-700 hover:text-slate-950 dark:hover:text-white"
+            >
+              Preguntas Frecuentes
+            </a>
+            <a
               href="#cotizador"
               onClick={() => setMobileMenuOpen(false)}
               className="block px-3 py-2 rounded-md text-base font-bold text-orange-600 dark:text-amber-accent"
@@ -144,6 +150,7 @@ export const Navbar: React.FC = () => {
                 href={generateWhatsAppLink()}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('click_whatsapp', { location: 'navbar_mobile' })}
                 className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-whatsapp-green text-white dark:text-industrial-950 font-bold text-sm"
               >
                 <MessageSquare className="w-4 h-4 fill-current" />

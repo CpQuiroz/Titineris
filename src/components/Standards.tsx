@@ -1,7 +1,8 @@
 import React from 'react';
-import { ShieldCheck, Award, FileText, CheckCircle2, Calculator, ArrowRight, UserCheck } from 'lucide-react';
-import { COMPANY_DATA } from '../data/companyData';
+import { ShieldCheck, Award, FileText, CheckCircle2, Calculator, ArrowRight, UserCheck, FileDown } from 'lucide-react';
+import { COMPANY_DATA, BROCHURE_URL } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
+import { trackEvent } from '../utils/analytics';
 import { asset } from '../utils/assets';
 
 export const Standards: React.FC = () => {
@@ -17,7 +18,7 @@ export const Standards: React.FC = () => {
       icon: ShieldCheck
     },
     {
-      title: "Conductor Profesional A5",
+      title: "Conductores Profesionales A5",
       subtitle: "Licencia profesional, exámenes de altura y salud ocupacional al día.",
       icon: UserCheck
     },
@@ -34,21 +35,21 @@ export const Standards: React.FC = () => {
       title: "Conductores Profesionales A5",
       desc: "Conductores con amplia trayectoria en rutas interurbanas de Chile, capacitados en conducción defensiva y respeto estricto de itinerarios de faena.",
       tag: "Experiencia en Ruta",
-      image: "/truck-driver-team.jpg"
+      image: "/truck-driver-team.webp"
     },
     {
       number: "02",
       title: "Estiba & Trincaje Certificado",
       desc: "Sujeción milimétrica de vigas sobredimensionadas, celosías de maestranza y contenedores mediante piñas twist-lock reglamentarias y cadenas Grado 70.",
       tag: "Seguridad de Carga",
-      image: "/real-truck-izaje-faena.jpg"
+      image: "/real-truck-izaje-faena.webp"
     },
     {
       number: "03",
       title: "Trato Directo & Monitoreo 24/7",
-      desc: "Contacto permanente y sin intermediarios entre el mandante y el transportista. Sabes exactamente dónde viaja tu carga en todo momento.",
+      desc: "Contacto permanente y sin intermediarios entre el mandante y nuestro equipo operativo. Sabes exactamente dónde viaja tu carga en todo momento.",
       tag: "Comunicación Ágil",
-      image: "/real-truck-bins-perfil.jpg"
+      image: "/real-truck-bins-perfil.webp"
     }
   ];
 
@@ -120,7 +121,9 @@ export const Standards: React.FC = () => {
                   <img
                     src={asset(pillar.image)}
                     alt={pillar.title}
-                    className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-[1.08] transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                   
@@ -158,8 +161,10 @@ export const Standards: React.FC = () => {
         {/* Bottom: Pre-Footer CTA with Full-Width Transport Image Background (Nazar Style: "¿Listo para Mover tu Carga?") */}
         <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-slate-950 text-white border border-slate-800">
           <img
-            src={asset('/truck-highway-route.jpg')}
+            src={asset('/truck-highway-route.webp')}
             alt="Camión de carga en ruta Transportes Itineris"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover object-center brightness-50"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/70" />
@@ -174,14 +179,15 @@ export const Standards: React.FC = () => {
             </h2>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-              Cotiza directamente con el transportista. Evaluamos cubicación, tipo de amarras y tiempos de ruta para entregarte una propuesta clara y sin sorpresas.
+              Cotiza directamente con nuestro equipo comercial. Evaluamos cubicación, tipo de amarras y tiempos de ruta para entregarte una propuesta clara y sin sorpresas.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-4 pt-2">
               <a
                 href={generateWhatsAppLink()}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('click_whatsapp', { location: 'standards_cta' })}
                 className="group inline-flex items-center justify-between gap-4 px-7 py-4 rounded-full bg-white hover:bg-slate-100 text-slate-950 font-bold text-base transition-all shadow-xl hover:scale-[1.02]"
               >
                 <span>Cotizar por WhatsApp</span>
@@ -196,6 +202,16 @@ export const Standards: React.FC = () => {
               >
                 <Calculator className="w-4 h-4 text-amber-accent" />
                 <span>Cotizar en Línea</span>
+              </a>
+
+              <a
+                href={asset(BROCHURE_URL)}
+                download="Brochure_Transportes_Itineris_SpA.pdf"
+                onClick={() => trackEvent('download_brochure', { location: 'standards_cta' })}
+                className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-full bg-slate-900/70 hover:bg-slate-800 text-slate-200 font-semibold text-sm border border-slate-700/80 backdrop-blur-sm transition-all"
+              >
+                <FileDown className="w-4 h-4 text-amber-accent" />
+                <span>Brochure PDF</span>
               </a>
             </div>
 

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { MapPin, Navigation, ArrowRight, Truck, CheckCircle2 } from 'lucide-react';
 import { COVERAGE_REGIONS } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
+import { trackEvent } from '../utils/analytics';
 import { asset } from '../utils/assets';
 
 export const Coverage: React.FC = () => {
@@ -79,8 +80,10 @@ export const Coverage: React.FC = () => {
               {/* Transport in Route Image */}
               <div className="relative aspect-[16/9] overflow-hidden bg-slate-950">
                 <img
-                  src={asset('/truck-highway-route.jpg')}
+                  src={asset('/truck-highway-route.webp')}
                   alt="Camión en carretera de Chile"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
@@ -140,6 +143,7 @@ export const Coverage: React.FC = () => {
                     href={generateWhatsAppLink({ details: `Cotización de flete a ${activeRegion.name}` })}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent('click_whatsapp', { location: 'coverage', region: activeRegion.name })}
                     className="inline-flex items-center justify-center gap-3 w-full py-3.5 rounded-full bg-whatsapp-green hover:bg-whatsapp-hover text-white dark:text-industrial-950 font-bold text-sm shadow-md transition-all hover:scale-[1.01]"
                   >
                     <span>Cotizar Viaje a {activeRegion.name}</span>

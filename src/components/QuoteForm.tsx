@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { MessageSquare, Calculator, Info } from 'lucide-react';
+import { MessageSquare, Calculator, Info, Mail, Copy, Check } from 'lucide-react';
 import { QuoteFormData } from '../types';
-import { generateWhatsAppLink } from '../utils/whatsapp';
+import { buildQuoteMessage, generateMailtoLink, generateWhatsAppLink } from '../utils/whatsapp';
+import { trackEvent } from '../utils/analytics';
 
 export const QuoteForm: React.FC = () => {
   const [formData, setFormData] = useState<QuoteFormData>({
@@ -13,6 +14,7 @@ export const QuoteForm: React.FC = () => {
     urgency: 'normal',
     details: ''
   });
+  const [copied, setCopied] = useState(false);
 
   const cargoOptions = [
     'Estructuras Metálicas & Vigas',
@@ -24,8 +26,33 @@ export const QuoteForm: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    trackEvent('submit_quote_whatsapp', { cargo_type: formData.cargoType, urgency: formData.urgency });
     const link = generateWhatsAppLink(formData);
-    window.open(link, '_blank');
+    window.open(link, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleEmailBackup = () => {
+    trackEvent('submit_quote_email', { cargo_type: formData.cargoType, urgency: formData.urgency });
+    window.location.href = generateMailtoLink(formData);
+  };
+
+  const handleCopySummary = async () => {
+    const summary = buildQuoteMessage(formData, false);
+    try {
+      await navigator.clipboard.writeText(summary);
+      setCopied(true);
+      trackEvent('copy_quote_summary', { cargo_type: formData.cargoType });
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = summary;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    }
   };
 
   return (
@@ -178,8 +205,8 @@ export const QuoteForm: React.FC = () => {
               </label>
             </div>
 
-            {/* Submit CTA */}
-            <div className="pt-2">
+            {/* Submit CTA + Corporate Backup Options */}
+            <div className="pt-2 space-y-3">
               <button
                 type="submit"
                 className="w-full py-4 px-4 rounded-xl bg-whatsapp-green hover:bg-whatsapp-hover text-industrial-950 font-bold text-sm sm:text-base flex items-center justify-center gap-3 transition-all duration-200 shadow-xl hover:shadow-whatsapp-green/20 hover:scale-[1.01]"
@@ -187,6 +214,34 @@ export const QuoteForm: React.FC = () => {
                 <MessageSquare className="w-5 h-5 fill-current" />
                 <span>Enviar Cotización a WhatsApp</span>
               </button>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleEmailBackup}
+                  className="py-2.5 px-4 rounded-xl dark:bg-industrial-950 bg-slate-100 hover:bg-slate-200 dark:hover:bg-industrial-800 border dark:border-industrial-700 border-slate-300 dark:text-slate-200 text-slate-800 font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
+                >
+                  <Mail className="w-4 h-4 text-orange-600 dark:text-amber-accent" />
+                  <span>Enviar por Correo</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopySummary}
+                  className="py-2.5 px-4 rounded-xl dark:bg-industrial-950 bg-slate-100 hover:bg-slate-200 dark:hover:bg-industrial-800 border dark:border-industrial-700 border-slate-300 dark:text-slate-200 text-slate-800 font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                      <span className="text-emerald-700 dark:text-emerald-400">¡Resumen copiado!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-4 h-4 text-blue-900 dark:text-amber-accent" />
+                      <span>Copiar Resumen</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
 
             {/* Notice */}

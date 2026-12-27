@@ -1,4 +1,6 @@
-import { CompanyInfo, ServiceItem, ClientCase } from '../types';
+import { CompanyInfo, ServiceItem, ClientCase, FaqItem } from '../types';
+
+export const BROCHURE_URL = "/Brochure_Transportes_Itineris.pdf";
 
 export const COMPANY_DATA: CompanyInfo = {
   legalName: "Transportes Itineris SpA",
@@ -58,7 +60,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     tag: "Especialidad Maestranzas",
     iconName: "HardHat",
-    image: "/truck-steel-maestranza.jpg"
+    image: "/truck-steel-maestranza.webp"
   },
   {
     id: "contenedores",
@@ -72,7 +74,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     tag: "Logística Segura",
     iconName: "Container",
-    image: "/truck-container-highway.jpg"
+    image: "/truck-container-highway.webp"
   },
   {
     id: "cargas-generales",
@@ -86,7 +88,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     tag: "Carga Directa",
     iconName: "Truck",
-    image: "/real-truck-bins-campo.jpg"
+    image: "/real-truck-bins-campo.webp"
   },
   {
     id: "logistica-faena",
@@ -100,7 +102,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     tag: "Cobertura Nacional",
     iconName: "Truck",
-    image: "/real-truck-ferroviario-grua.jpg"
+    image: "/real-truck-ferroviario-grua.webp"
   }
 ];
 
@@ -141,4 +143,37 @@ export const COVERAGE_REGIONS = [
   { name: "O'Higgins & El Maule", highlight: "Rancagua, San Fernando, Curicó y Talca" },
   { name: "Norte Chico & Grande", highlight: "Coquimbo, La Serena, Copiapó y Antofagasta" },
   { name: "Zona Sur", highlight: "Biobío, Ñuble, La Araucanía y Los Lagos" },
+];
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: "grua-carga-descarga",
+    question: "¿Incluyen servicio de grúa o carga y descarga en origen y destino?",
+    answer: "Nuestro servicio corresponde al traslado en tractocamión con rampla plana reforzada. La maniobra de carguío y descarga con grúa pluma, telescópica u horquilla suele ser provista por el cliente en obra o taller, y nosotros coordinamos directamente la hora de llegada para evitar tiempos muertos de cuadrillas y equipos."
+  },
+  {
+    id: "seguro-y-documentacion",
+    question: "¿Cuentan con seguro de carga y documentación para ingreso a faenas industriales o mineras?",
+    answer: "Sí. Operamos con flota propia con revisiones técnicas al día, seguro de carga vigente para faenas industriales y mineras, conductores con licencia profesional A5 y exámenes ocupacionales de altura al día. Enviamos la carpeta de documentos que exija la portería o el prevencionista antes del despacho."
+  },
+  {
+    id: "factura-y-orden-compra",
+    question: "¿Emiten factura formal y trabajan con Orden de Compra?",
+    answer: "Sí. Emitimos facturación electrónica formal bajo razón social Transportes Itineris SpA (RUT 77.804.471-4) y trabajamos con Orden de Compra para empresas, constructoras, maestranzas e instituciones. Las condiciones de pago se acuerdan según volumen y frecuencia de viajes."
+  },
+  {
+    id: "cargas-sobredimensionadas",
+    question: "¿Pueden transportar vigas largas o cargas sobredimensionadas de maestranza?",
+    answer: "Sí, somos especialistas en traslado de vigas, perfiles y celosías metálicas utilizando cadenas Grado 70 y fajas certificadas. Para cargas que exceden el largo o ancho reglamentario, evaluamos previamente dimensiones, ruta y requisitos de permiso o escolta según normativa de Vialidad."
+  },
+  {
+    id: "tiempo-de-respuesta",
+    question: "¿Cuál es el tiempo de respuesta para cotizar y coordinar un flete?",
+    answer: "En horario laboral respondemos habitualmente en menos de 30 minutos por WhatsApp o correo. Desde nuestra base en La Cisterna (con acceso directo a Ruta 5 y Vespucio Sur) coordinamos tanto viajes programados como salidas urgentes sujetas a disponibilidad de flota."
+  },
+  {
+    id: "seguimiento-ruta",
+    question: "¿Cómo se realiza el seguimiento de la carga durante el viaje?",
+    answer: "Mantenemos trato directo y sin intermediarios durante todo el trayecto. Enviamos reportes de salida, ubicación en ruta y hora estimada de llegada directamente al encargado de despacho o administrador de obra por WhatsApp."
+  }
 ];
