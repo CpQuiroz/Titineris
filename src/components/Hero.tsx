@@ -58,8 +58,8 @@ export const Hero: React.FC = () => {
           <div className="hero-stage">
             <div className="hero-photo-frame">
               <img
-                src={asset('/real-truck-bins-perfil.webp')}
-                alt="Tractocamión International 9200i de Transportes Itineris con rampla plana cargada"
+                src={asset('/real-truck-carretes-cable.webp')}
+                alt="Tractocamión International 9200i de Transportes Itineris cargando cinco carretes industriales trincados con cadenas"
                 fetchPriority="high"
                 decoding="async"
               />

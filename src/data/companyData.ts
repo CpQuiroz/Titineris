@@ -66,7 +66,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     tag: "Cadenas Grado 70",
     iconName: "HardHat",
-    image: "/real-truck-izaje-faena.webp"
+    image: "/real-truck-carretes-cable.webp"
   },
   {
     id: "contenedores",
@@ -80,7 +80,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     tag: "Piñas twist-lock",
     iconName: "Container",
-    image: "/truck-container-highway.webp"
+    image: "/real-truck-anden-izq.webp"
   },
   {
     id: "cargas-generales",
@@ -94,7 +94,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     tag: "Sin transbordo",
     iconName: "Truck",
-    image: "/real-truck-bins-campo.webp"
+    image: "/real-truck-fardos-campo.webp"
   },
   {
     id: "logistica-faena",

@@ -6,10 +6,34 @@ import { asset } from '../utils/assets';
 
 const FLEET_PHOTOS = [
   {
+    src: '/real-truck-anden-der.webp',
+    title: 'Unidad propia en andén logístico',
+    subtitle: 'Tractocamión International 9200i y rampla plana roja posicionados en centro de distribución.',
+    alt: 'Tractocamión International 9200i de perfil derecho en andenes logísticos',
+  },
+  {
+    src: '/real-truck-carretes-cable.webp',
+    title: 'Carretes industriales con cadenas',
+    subtitle: 'Cinco bobinas de cable pesado aseguradas con cadenas y fajas de alta tracción.',
+    alt: 'Rampla plana cargada con cinco carretes de cable industrial trincados con cadenas',
+  },
+  {
     src: '/real-truck-izaje-faena.webp',
     title: 'Izaje y trincaje en terreno',
     subtitle: 'Maniobra de carga con grúa y sujeción con fajas sobre rampla plana propia.',
     alt: 'Maniobra de izaje y trincaje en terreno sobre rampla plana International 9200i',
+  },
+  {
+    src: '/real-truck-ferroviario-grua.webp',
+    title: 'Faena ferroviaria con grúa',
+    subtitle: 'Carguío de durmientes de hormigón coordinado directamente con grúa articulada.',
+    alt: 'Carguío con grúa articulada en faena ferroviaria',
+  },
+  {
+    src: '/real-truck-fardos-campo.webp',
+    title: 'Carga encarpada en campo abierto',
+    subtitle: 'Retiro directo desde predio con carga completa protegida con carpa impermeable.',
+    alt: 'Tractocamión International 9200i con carga completa de fardos y carpa azul en campo',
   },
   {
     src: '/real-truck-bins-campo.webp',
@@ -18,10 +42,10 @@ const FLEET_PHOTOS = [
     alt: 'Rampla plana cargada con bins en predio agrícola',
   },
   {
-    src: '/real-truck-ferroviario-grua.webp',
-    title: 'Faena ferroviaria con grúa',
-    subtitle: 'Carguío de durmientes de hormigón coordinado directamente con grúa articulada.',
-    alt: 'Carguío con grúa articulada en faena ferroviaria',
+    src: '/real-truck-anden-izq.webp',
+    title: 'Rampla plana en andén de carga',
+    subtitle: 'Listo para despacho rápido desde parques logísticos y bodegas.',
+    alt: 'Tractocamión International 9200i perfil izquierdo frente a andenes 7, 8 y 9',
   },
   {
     src: '/real-truck-bins-perfil.webp',
