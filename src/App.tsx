@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { MetricsBand } from './components/MetricsBand';
 import { Clients } from './components/Clients';
 import { Services } from './components/Services';
 import { Fleet } from './components/Fleet';
@@ -17,6 +18,7 @@ export const App: React.FC = () => {
       <Navbar />
       <main className="site-main">
         <Hero />
+        <MetricsBand />
         <Clients />
         <Services />
         <Fleet />

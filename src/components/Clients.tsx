@@ -10,7 +10,7 @@ export const Clients: React.FC = () => {
   const otherClients = CLIENTS.filter((c) => !c.featured);
 
   return (
-    <section id="caso" className="section section--sheet">
+    <section id="caso" className="section section--light">
       <div className="container" id="clientes">
         <div className="section-head">
           <h2>Operación real en terreno</h2>
@@ -36,7 +36,7 @@ export const Clients: React.FC = () => {
                   <h3>{featuredClient.name}</h3>
                   <p className="sheet-record-place">{featuredClient.location}</p>
                 </div>
-                <span className="status-chip status-chip--accent">{featuredClient.tag}</span>
+                <span className="status-chip status-chip--light-accent">{featuredClient.tag}</span>
               </div>
 
               <p className="sheet-record-body">{featuredClient.description}</p>
@@ -52,11 +52,11 @@ export const Clients: React.FC = () => {
                 </li>
                 <li>
                   <span>Coordinación con grúa de carga</span>
-                  <span className="status-chip status-chip--paper">Directa</span>
+                  <span className="status-chip status-chip--light-paper">Directa</span>
                 </li>
                 <li>
                   <span>Cumplimiento de horario en obra</span>
-                  <span className="status-chip status-chip--green">Verificado</span>
+                  <span className="status-chip status-chip--light-green">Verificado</span>
                 </li>
                 <li>
                   <span>Facturación electrónica empresa</span>
@@ -69,7 +69,7 @@ export const Clients: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('click_whatsapp', { location: 'clients' })}
-                className="inline-link"
+                className="inline-link inline-link--dark"
               >
                 <span>Cotizar traslado para maestranza</span>
                 <ArrowRight size={15} />
@@ -83,7 +83,7 @@ export const Clients: React.FC = () => {
             <div key={client.id} className="sector-row">
               <div className="sector-row-top">
                 <h3>{client.name}</h3>
-                <span className="status-chip status-chip--paper">{client.tag}</span>
+                <span className="status-chip status-chip--light-paper">{client.tag}</span>
               </div>
               <p>{client.description}</p>
               <span className="sheet-record-place">{client.location}</span>

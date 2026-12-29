@@ -110,7 +110,7 @@ export const QuoteForm: React.FC = () => {
 
           <form className="quote-form" onSubmit={handleSubmit}>
             <div>
-              <span className="form-label-block">Tipo de carga</span>
+              <span className="form-label-block">1. Tipo de carga</span>
               <div className="cargo-options">
                 {CARGO_OPTIONS.map((opt) => {
                   const active = formData.cargoType === opt;
@@ -129,7 +129,9 @@ export const QuoteForm: React.FC = () => {
               </div>
             </div>
 
-            <div className="fields-grid">
+            <div>
+              <span className="form-label-block">2. Ruta y volumen</span>
+              <div className="fields-grid">
               <div className="field">
                 <label htmlFor="quote-name">Nombre o empresa</label>
                 <input
@@ -189,8 +191,11 @@ export const QuoteForm: React.FC = () => {
                 />
               </div>
             </div>
+            </div>
 
-            <div className="urgency-row">
+            <div>
+              <span className="form-label-block">3. Prioridad del despacho</span>
+              <div className="urgency-row">
               <span>Prioridad:</span>
               <label className="urgency-option">
                 <input
@@ -210,6 +215,7 @@ export const QuoteForm: React.FC = () => {
                 />
                 <span>Urgente / inmediato</span>
               </label>
+              </div>
             </div>
 
             <button type="submit" className="btn btn--primary btn--full">
@@ -221,7 +227,7 @@ export const QuoteForm: React.FC = () => {
                 <Mail size={15} aria-hidden="true" />
                 <span>Enviar por correo</span>
               </button>
-              <button type="button" onClick={handleCopySummary} className="btn btn--sm">
+              <button type="button" onClick={handleCopySummary} className="btn btn--sm" style={{ whiteSpace: 'nowrap' }}>
                 {copied ? (
                   <>
                     <Check size={15} aria-hidden="true" />

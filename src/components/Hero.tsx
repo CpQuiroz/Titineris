@@ -10,7 +10,10 @@ export const Hero: React.FC = () => {
       <div className="container">
         <div className="hero-grid">
           <div className="hero-copy">
-            <h1 className="hero-title">Carga pesada directa, sin detener tu faena.</h1>
+            <h1 className="hero-title">
+              Carga pesada directa,{' '}
+              <span className="hero-title-accent">sin detener tu faena.</span>
+            </h1>
             <p className="hero-lead">
               Ramplas planas de 28 ton desde Catemito a todo Chile.
             </p>
@@ -65,37 +68,27 @@ export const Hero: React.FC = () => {
               />
             </div>
 
-            <aside className="dispatch-card" aria-label="Ficha rápida de unidad propia">
-              <div className="dispatch-head">
-                <div>
-                  <span className="dispatch-kind">Flota propia en terreno</span>
-                  <div className="dispatch-unit">International 9200i</div>
+            <aside className="dispatch-bar" aria-label="Ficha rápida de unidad propia">
+              <div className="dispatch-bar-grid">
+                <div className="dispatch-bar-cell dispatch-bar-head">
+                  <span className="dispatch-cell-label">Flota propia</span>
+                  <span className="dispatch-cell-value">International 9200i</span>
                 </div>
-                <span className="dispatch-cap">28 ton</span>
-              </div>
-
-              <div className="dispatch-grid">
-                <div className="dispatch-cell">
-                  <span className="dispatch-cell-label">Semirremolque</span>
-                  <span className="dispatch-cell-value">Rampla plana</span>
+                <div className="dispatch-bar-cell">
+                  <span className="dispatch-cell-label">Capacidad</span>
+                  <span className="dispatch-cell-value dispatch-cell-value--accent num">28 ton</span>
                 </div>
-                <div className="dispatch-cell">
+                <div className="dispatch-bar-cell">
                   <span className="dispatch-cell-label">Trincaje</span>
                   <span className="dispatch-cell-value num">Cadenas G70</span>
                 </div>
-                <div className="dispatch-cell">
+                <div className="dispatch-bar-cell">
                   <span className="dispatch-cell-label">Contenedores</span>
                   <span className="dispatch-cell-value num">20' y 40'</span>
                 </div>
-                <div className="dispatch-cell">
-                  <span className="dispatch-cell-label">Conductores</span>
-                  <span className="dispatch-cell-value num">Licencia A5</span>
+                <div className="dispatch-bar-cell">
+                  <span className="status-chip status-chip--green">Seguro vigente</span>
                 </div>
-              </div>
-
-              <div className="dispatch-foot">
-                <span className="dispatch-note">Salida directa desde Catemito a Ruta 5 Sur</span>
-                <span className="status-chip status-chip--green">Seguro vigente</span>
               </div>
             </aside>
           </div>

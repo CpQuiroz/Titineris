@@ -15,15 +15,16 @@ export const Services: React.FC = () => {
   return (
     <section id="servicios" className="section">
       <div className="container">
-        <div className="section-head">
+        <div className="section-head--stack">
+          <div className="section-accent-rule" aria-hidden="true" />
           <h2>Cuatro servicios en rampla plana</h2>
           <p className="section-lead">
             Traslado directo punto a punto sin transbordos, con documentación al día para ingreso a obra y puerto.
           </p>
         </div>
 
-        <div className="ruled">
-          {SERVICES.map((service) => {
+        <ol className="ruled services-ol">
+          {SERVICES.map((service, idx) => {
             const chipClass =
               service.id === 'estructuras-metalicas'
                 ? 'status-chip status-chip--accent'
@@ -32,12 +33,17 @@ export const Services: React.FC = () => {
                   : 'status-chip status-chip--paper';
 
             return (
-              <div key={service.id} className="service-row">
-                <h3 className="service-title">{service.title}</h3>
+              <li key={service.id} className="service-row">
+                <span className="service-num">0{idx + 1}</span>
+                <div className="service-title-group">
+                  <h3 className="service-title">{service.title}</h3>
+                  <span className={chipClass} style={{ width: 'fit-content' }}>
+                    {service.tag}
+                  </span>
+                </div>
                 <p className="service-desc">{service.shortDesc}</p>
                 <div className="service-meta">
                   <span className="num service-cap">{capLabels[service.id] || 'Hasta 28 ton'}</span>
-                  <span className={chipClass}>{service.tag}</span>
                   <a
                     href={generateWhatsAppLink({ cargoType: service.title })}
                     target="_blank"
@@ -48,16 +54,16 @@ export const Services: React.FC = () => {
                         service: service.id,
                       })
                     }
-                    className="inline-link"
+                    className="btn btn--sm"
                   >
-                    <span>Cotizar servicio</span>
-                    <ArrowRight size={14} />
+                    <span>Cotizar</span>
+                    <ArrowRight size={14} aria-hidden="true" />
                   </a>
                 </div>
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </div>
     </section>
   );

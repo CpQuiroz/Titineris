@@ -62,10 +62,11 @@ export const Fleet: React.FC = () => {
   return (
     <section id="flota" className="section section--sheet">
       <div className="container">
-        <div className="section-head">
+        <div className="section-head--stack">
+          <div className="section-accent-rule" aria-hidden="true" />
           <h2>Flota propia en terreno</h2>
           <p className="section-lead">
-            Fotografías reales de nuestras unidades operando en faena ferroviaria, carga con grúa y retiro agrícola.
+            Fotografías reales de nuestras unidades operando en andenes logísticos, carretes industriales, faena ferroviaria y campo.
           </p>
         </div>
 
@@ -123,7 +124,7 @@ export const Fleet: React.FC = () => {
                 </tr>
                 <tr>
                   <th>Capacidad útil</th>
-                  <td className="num">Hasta 28 ton</td>
+                  <td className="num spec-highlight">Hasta 28 ton</td>
                 </tr>
                 <tr>
                   <th>Semirremolque</th>

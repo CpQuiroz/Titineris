@@ -5,18 +5,18 @@ import { asset } from '../utils/assets';
 
 export const Standards: React.FC = () => {
   return (
-    <section id="estandares" className="section">
+    <section id="estandares" className="section section--light">
       <div className="container">
         <div className="compliance-sheet">
           <div className="compliance-head">
             <h2>Carpeta lista para ingreso a faena</h2>
             <div className="compliance-head-actions">
-              <span className="status-chip status-chip--green">Documentación al día</span>
+              <span className="status-chip status-chip--light-green">Documentación al día</span>
               <a
                 href={asset(BROCHURE_URL)}
                 download="Brochure_Transportes_Itineris_SpA.pdf"
                 onClick={() => trackEvent('download_brochure', { location: 'standards' })}
-                className="btn btn--sm"
+                className="btn btn--sm btn--dark-on-light"
               >
                 Descargar brochure PDF
               </a>
@@ -38,7 +38,7 @@ export const Standards: React.FC = () => {
                 Póliza activa para transporte industrial, obras civiles y carretera interurbana.
               </p>
               <div className="compliance-foot">
-                <span className="status-chip status-chip--green">Vigente</span>
+                <span className="status-chip status-chip--light-green">Vigente</span>
               </div>
             </div>
 
@@ -48,7 +48,7 @@ export const Standards: React.FC = () => {
                 Conductores con exámenes ocupacionales de altura y salud al día.
               </p>
               <div className="compliance-foot">
-                <span className="status-chip status-chip--green">Al día</span>
+                <span className="status-chip status-chip--light-green">Al día</span>
               </div>
             </div>
 

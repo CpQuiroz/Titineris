@@ -38,7 +38,7 @@ export const FAQ: React.FC = () => {
             {FAQ_ITEMS.map((item) => {
               const isOpen = openId === item.id;
               return (
-                <div key={item.id} className="faq-item">
+                <div key={item.id} className={`faq-item ${isOpen ? 'faq-item--open' : ''}`}>
                   <button
                     type="button"
                     onClick={() => toggleItem(item.id)}
