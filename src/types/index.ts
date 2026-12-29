@@ -51,6 +51,12 @@ export interface CompanyInfo {
   legalName: string;
   commercialName: string;
   rut: string;
+  operationsBase: {
+    sector: string;
+    commune: string;
+    region: string;
+    highlight: string;
+  };
   address: {
     street: string;
     commune: string;

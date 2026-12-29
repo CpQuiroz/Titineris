@@ -1,163 +1,287 @@
-import React, { useState } from 'react';
-import { MapPin, Navigation, ArrowRight, Truck, CheckCircle2 } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
 import { COVERAGE_REGIONS } from '../data/companyData';
 import { generateWhatsAppLink } from '../utils/whatsapp';
 import { trackEvent } from '../utils/analytics';
-import { asset } from '../utils/assets';
+
+interface MapHub {
+  id: string;
+  x: number;
+  y: number;
+  label: string;
+  primary?: boolean;
+}
+
+const HUBS: MapHub[] = [
+  { id: 'rm', x: 470, y: 255, label: 'Catemito (Salidas)', primary: true },
+  { id: 'valpo', x: 282, y: 208, label: 'Valparaíso / San Antonio' },
+  { id: 'norte', x: 420, y: 74, label: 'Norte Chico y Grande' },
+  { id: 'ohiggins', x: 492, y: 362, label: 'Rancagua y Maule' },
+  { id: 'sur', x: 432, y: 468, label: 'Biobío y Zona Sur' },
+];
 
 export const Coverage: React.FC = () => {
-  const [selectedRegionIndex, setSelectedRegionIndex] = useState(0);
-  const activeRegion = COVERAGE_REGIONS[selectedRegionIndex];
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const activeRegion = COVERAGE_REGIONS[selectedIndex];
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const styles = getComputedStyle(document.documentElement);
+    const colPaper = styles.getPropertyValue('--color-paper').trim();
+    const colPaper2 = styles.getPropertyValue('--color-paper-2').trim();
+    const colGrid = styles.getPropertyValue('--color-grid-strong').trim();
+    const colContour = styles.getPropertyValue('--color-contour').trim();
+    const colWater = styles.getPropertyValue('--color-water').trim();
+    const colInk = styles.getPropertyValue('--color-ink').trim();
+    const colInk2 = styles.getPropertyValue('--color-ink-2').trim();
+    const colAccent = styles.getPropertyValue('--color-accent').trim();
+    const colAccentInk = styles.getPropertyValue('--color-accent-ink').trim();
+    const colHedge = styles.getPropertyValue('--color-hedge').trim();
+    const colMuted = styles.getPropertyValue('--color-muted').trim();
+
+    const W = canvas.width;
+    const H = canvas.height;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = colPaper;
+    ctx.fillRect(0, 0, W, H);
+
+    // Pacific coastal water band
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(255, 0);
+    ctx.bezierCurveTo(215, 110, 290, 220, 250, 340);
+    ctx.bezierCurveTo(220, 440, 275, 520, 230, H);
+    ctx.lineTo(0, H);
+    ctx.closePath();
+    ctx.globalAlpha = 0.2;
+    ctx.fillStyle = colWater;
+    ctx.fill();
+    ctx.globalAlpha = 0.65;
+    ctx.strokeStyle = colWater;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Survey grid
+    ctx.globalAlpha = 0.35;
+    ctx.strokeStyle = colGrid;
+    ctx.lineWidth = 1;
+    for (let x = 0; x < W; x += 64) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+      ctx.stroke();
+    }
+    for (let y = 0; y < H; y += 64) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+      ctx.stroke();
+    }
+
+    // Andes contour lines
+    ctx.globalAlpha = 0.32;
+    ctx.strokeStyle = colContour;
+    for (let i = 0; i < 16; i++) {
+      ctx.beginPath();
+      const baseX = 560 + i * 26;
+      ctx.lineWidth = i % 4 === 0 ? 1.8 : 0.9;
+      for (let y = -20; y <= H + 20; y += 20) {
+        const wave = Math.sin(y * 0.011 + i * 0.55) * 34 + Math.cos(y * 0.023 - i * 0.3) * 14;
+        const x = baseX + wave;
+        if (y === -20) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // Subtle coastal contours
+    ctx.globalAlpha = 0.22;
+    for (let i = 0; i < 6; i++) {
+      ctx.beginPath();
+      ctx.lineWidth = 0.9;
+      const bx = 310 + i * 28;
+      for (let y = -20; y <= H + 20; y += 24) {
+        const x = bx + Math.sin(y * 0.014 + i) * 18;
+        if (y === -20) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // Central agricultural zone hint
+    ctx.globalAlpha = 0.26;
+    ctx.strokeStyle = colHedge;
+    ctx.setLineDash([4, 5]);
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.ellipse(495, 405, 82, 54, -0.25, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    const baseHub = HUBS[0];
+    const activeId = activeRegion.id;
+
+    // Highlight RM / Catemito operational polygon
+    ctx.fillStyle = colAccent;
+    ctx.globalAlpha = 0.16;
+    ctx.beginPath();
+    ctx.moveTo(426, 220);
+    ctx.lineTo(524, 226);
+    ctx.lineTo(536, 292);
+    ctx.lineTo(444, 302);
+    ctx.lineTo(418, 260);
+    ctx.closePath();
+    ctx.fill();
+    ctx.globalAlpha = 0.88;
+    ctx.strokeStyle = colAccent;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Dashed freight routes from Catemito
+    HUBS.slice(1).forEach((hub) => {
+      const isSelected = hub.id === activeId;
+      ctx.beginPath();
+      ctx.moveTo(baseHub.x, baseHub.y);
+      const mx = (baseHub.x + hub.x) / 2 + (hub.id === 'valpo' ? -18 : 22);
+      const my = (baseHub.y + hub.y) / 2;
+      ctx.quadraticCurveTo(mx, my, hub.x, hub.y);
+      ctx.strokeStyle = isSelected ? colAccent : colInk2;
+      ctx.globalAlpha = isSelected ? 1 : 0.48;
+      ctx.lineWidth = isSelected ? 3.2 : 1.8;
+      ctx.setLineDash(isSelected ? [10, 6] : [6, 6]);
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
+
+    // Draw pins and crisp labels
+    HUBS.forEach((hub) => {
+      const isSelected = hub.id === activeId || hub.primary;
+      ctx.beginPath();
+      ctx.arc(hub.x, hub.y, hub.primary ? 10 : isSelected ? 8 : 6, 0, Math.PI * 2);
+      ctx.fillStyle = isSelected ? colAccent : colInk;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = colPaper;
+      ctx.stroke();
+
+      ctx.font = hub.primary
+        ? '600 15px "Red Hat Text", sans-serif'
+        : isSelected
+          ? '600 14px "Red Hat Text", sans-serif'
+          : '500 13px "Red Hat Text", sans-serif';
+      const tw = ctx.measureText(hub.label).width;
+      const px = hub.x + (hub.x < 320 ? 16 : 16);
+      const py = hub.y - 15;
+      const bw = tw + 20;
+      const bh = 30;
+
+      ctx.fillStyle = isSelected ? colAccent : colPaper2;
+      ctx.strokeStyle = isSelected ? colAccent : colGrid;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      if (typeof ctx.roundRect === 'function') {
+        ctx.roundRect(px, py, bw, bh, 6);
+      } else {
+        ctx.rect(px, py, bw, bh);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = isSelected ? colAccentInk : colInk;
+      ctx.textBaseline = 'middle';
+      ctx.fillText(hub.label, px + 10, py + bh / 2 + 0.5);
+    });
+
+    // Geographic orientation captions
+    ctx.font = '500 13px "Red Hat Text", sans-serif';
+    ctx.fillStyle = colMuted;
+    ctx.fillText('Océano Pacífico', 64, 320);
+    ctx.fillText('Cordillera de los Andes', 690, 128);
+  }, [activeRegion.id]);
 
   return (
-    <section id="cobertura" className="py-24 bg-white dark:bg-industrial-950 relative transition-colors duration-200 border-t border-slate-200 dark:border-industrial-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Heading (Nazar Style: "Cobertura / Estrategia Nacional") */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-industrial-800 text-blue-900 dark:text-amber-accent text-xs font-bold uppercase tracking-wider border border-blue-100 dark:border-industrial-700">
-            <MapPin className="w-4 h-4" />
-            <span>ESTRATEGIA & COBERTURA NACIONAL</span>
-          </div>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white uppercase tracking-tight">
-            Base en La Cisterna, <span className="text-blue-900 dark:text-amber-accent">Conectividad a Todo Chile</span>
-          </h2>
-          <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            Nuestra base central en La Cisterna (Ruta 5 Sur / Vespucio Sur) permite despacho inmediato y continuo hacia los principales puertos, faenas mineras y parques industriales de Chile.
+    <section id="cobertura" className="section section--deep">
+      <div className="container">
+        <div className="section-head">
+          <h2>Salidas desde Catemito a todo Chile</h2>
+          <p className="section-lead">
+            Base de flota en Catemito, San Bernardo (acceso directo a Ruta 5 Sur) y oficina comercial en La Cisterna.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          
-          {/* Left Column: Route Corridors & Region List */}
-          <div className="lg:col-span-5 space-y-4">
-            <span className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider block">
-              Seleccione Zona Operativa:
-            </span>
-
-            <div className="space-y-2.5">
-              {COVERAGE_REGIONS.map((region, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setSelectedRegionIndex(idx)}
-                  className={`w-full text-left p-4 rounded-xl border transition-all flex items-center justify-between ${
-                    selectedRegionIndex === idx
-                      ? 'bg-blue-900 text-white border-blue-900 dark:bg-amber-accent dark:text-industrial-950 dark:border-amber-accent shadow-lg scale-[1.01]'
-                      : 'bg-slate-50 dark:bg-industrial-900 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-industrial-800 hover:border-slate-400'
-                  }`}
-                >
-                  <div>
-                    <h4 className="font-heading text-base font-bold">
-                      {region.name}
-                    </h4>
-                    <p className={`text-xs mt-0.5 ${selectedRegionIndex === idx ? 'text-blue-100 dark:text-slate-900' : 'text-slate-500 dark:text-slate-400'}`}>
-                      {region.highlight}
-                    </p>
-                  </div>
-                  <ArrowRight className="w-4 h-4 shrink-0 ml-2" />
-                </button>
-              ))}
-            </div>
-
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-industrial-900 border border-slate-200 dark:border-industrial-800 text-xs text-slate-600 dark:text-slate-400 space-y-2">
-              <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-200">
-                <Navigation className="w-4 h-4 text-amber-accent" />
-                <span>Salida Inmediata por Ejes Troncales:</span>
-              </div>
-              <ul className="list-disc list-inside space-y-1 pl-1">
-                <li>Ruta 5 Norte y Sur sin congestión urbana central</li>
-                <li>Autopista Américo Vespucio Sur para todo el Gran Santiago</li>
-                <li>Ruta 68 y 78 directo a terminales de Valparaíso y San Antonio</li>
-              </ul>
+        <div className="map-grid">
+          <div className="survey-frame">
+            <canvas
+              ref={canvasRef}
+              className="survey-canvas"
+              width={960}
+              height={600}
+              aria-label="Mapa topográfico de corredores de carga desde Catemito, San Bernardo"
+            />
+            <div className="survey-legend">
+              <span className="legend-item">
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                  <circle cx="6" cy="6" r="5" fill="var(--color-accent)" />
+                </svg>
+                Salidas Catemito
+              </span>
+              <span className="legend-item">
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                  <circle cx="6" cy="6" r="4" fill="var(--color-ink)" />
+                </svg>
+                Corredores activos
+              </span>
+              <span className="num">Rutas 5, 68 y 78</span>
             </div>
           </div>
 
-          {/* Right Column: Route Details Card with Transport Photography (Nazar Style) */}
-          <div className="lg:col-span-7">
-            <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-industrial-800 bg-slate-50 dark:bg-industrial-900 shadow-2xl space-y-0">
-              
-              {/* Transport in Route Image */}
-              <div className="relative aspect-[16/9] overflow-hidden bg-slate-950">
-                <img
-                  src={asset('/truck-highway-route.webp')}
-                  alt="Camión en carretera de Chile"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
-                
-                <div className="absolute top-4 left-4 bg-slate-950/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 text-white text-xs font-mono font-bold flex items-center gap-2">
-                  <Truck className="w-3.5 h-3.5 text-amber-accent" />
-                  <span>Ruta Activa • {activeRegion.name}</span>
-                </div>
+          <div className="corridor-panel">
+            <ul className="corridor-list">
+              {COVERAGE_REGIONS.map((region, idx) => {
+                const active = idx === selectedIndex;
+                return (
+                  <li key={region.id}>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedIndex(idx)}
+                      aria-pressed={active}
+                      className={`corridor-btn ${active ? 'corridor-btn--active' : ''}`}
+                    >
+                      <div>
+                        <div className="corridor-name">{region.name}</div>
+                        <div className="corridor-detail">{region.highlight}</div>
+                      </div>
+                      <span className="num corridor-dist">{region.distance}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
 
-                <div className="absolute bottom-4 left-5 right-5 text-white">
-                  <span className="text-[10px] font-mono text-amber-accent uppercase tracking-wider block">
-                    DESTINO FRECUENTE
-                  </span>
-                  <h3 className="font-heading text-xl sm:text-2xl font-bold">
-                    {activeRegion.name}
-                  </h3>
-                  <p className="text-xs text-slate-300 mt-0.5">
-                    {activeRegion.highlight}
-                  </p>
-                </div>
-              </div>
-
-              {/* Technical Route Details */}
-              <div className="p-6 space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <div className="p-3.5 rounded-xl bg-white dark:bg-industrial-950 border border-slate-200 dark:border-industrial-800">
-                    <span className="text-[10px] uppercase font-semibold text-slate-500 block">Punto de Origen</span>
-                    <strong className="text-sm font-heading font-bold text-slate-900 dark:text-white">
-                      La Cisterna (Santiago)
-                    </strong>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-white dark:bg-industrial-950 border border-slate-200 dark:border-industrial-800">
-                    <span className="text-[10px] uppercase font-semibold text-slate-500 block">Capacidad Disponible</span>
-                    <strong className="text-sm font-heading font-bold text-amber-accent">
-                      Hasta 28 Toneladas
-                    </strong>
-                  </div>
-                </div>
-
-                <div className="space-y-2 text-xs">
-                  <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-amber-accent shrink-0" />
-                    <span>Seguimiento continuo y reporte de estado al mandante</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-amber-accent shrink-0" />
-                    <span>Coordinación directa con cuadrilla de grúa en punto de entrega</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-amber-accent shrink-0" />
-                    <span>Facturación formal con RUT 77.804.471-4</span>
-                  </div>
-                </div>
-
-                <div className="pt-2">
-                  <a
-                    href={generateWhatsAppLink({ details: `Cotización de flete a ${activeRegion.name}` })}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent('click_whatsapp', { location: 'coverage', region: activeRegion.name })}
-                    className="inline-flex items-center justify-center gap-3 w-full py-3.5 rounded-full bg-whatsapp-green hover:bg-whatsapp-hover text-white dark:text-industrial-950 font-bold text-sm shadow-md transition-all hover:scale-[1.01]"
-                  >
-                    <span>Cotizar Viaje a {activeRegion.name}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-                </div>
-
-              </div>
-
-            </div>
+            <a
+              href={generateWhatsAppLink({
+                details: `Cotización de flete desde Catemito hacia ${activeRegion.name}`,
+              })}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent('click_whatsapp', {
+                  location: 'coverage',
+                  region: activeRegion.name,
+                })
+              }
+              className="btn btn--primary btn--full"
+            >
+              Cotizar viaje a {activeRegion.name}
+            </a>
           </div>
-
         </div>
-
       </div>
     </section>
   );

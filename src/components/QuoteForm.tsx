@@ -1,38 +1,45 @@
 import React, { useState } from 'react';
-import { MessageSquare, Calculator, Info, Mail, Copy, Check } from 'lucide-react';
+import { Check, Copy, Mail } from 'lucide-react';
+import { COMPANY_DATA } from '../data/companyData';
 import { QuoteFormData } from '../types';
 import { buildQuoteMessage, generateMailtoLink, generateWhatsAppLink } from '../utils/whatsapp';
 import { trackEvent } from '../utils/analytics';
 
+const CARGO_OPTIONS = [
+  'Estructuras metálicas y vigas',
+  'Contenedores 20\' y 40\'',
+  'Cargas generales y pallets',
+  'Materiales de obra',
+  'Otro tipo de carga pesada',
+];
+
 export const QuoteForm: React.FC = () => {
   const [formData, setFormData] = useState<QuoteFormData>({
     name: '',
-    cargoType: 'Estructuras Metálicas & Vigas',
-    origin: 'La Cisterna / Santiago',
+    cargoType: CARGO_OPTIONS[0],
+    origin: `${COMPANY_DATA.operationsBase.sector}, ${COMPANY_DATA.operationsBase.commune}`,
     destination: '',
     estimatedWeight: '',
     urgency: 'normal',
-    details: ''
+    details: '',
   });
   const [copied, setCopied] = useState(false);
 
-  const cargoOptions = [
-    'Estructuras Metálicas & Vigas',
-    'Transporte de Contenedores',
-    'Cargas Generales & Pallets',
-    'Materiales de Construcción',
-    'Otro tipo de carga pesada'
-  ];
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    trackEvent('submit_quote_whatsapp', { cargo_type: formData.cargoType, urgency: formData.urgency });
+    trackEvent('submit_quote_whatsapp', {
+      cargo_type: formData.cargoType,
+      urgency: formData.urgency,
+    });
     const link = generateWhatsAppLink(formData);
     window.open(link, '_blank', 'noopener,noreferrer');
   };
 
   const handleEmailBackup = () => {
-    trackEvent('submit_quote_email', { cargo_type: formData.cargoType, urgency: formData.urgency });
+    trackEvent('submit_quote_email', {
+      cargo_type: formData.cargoType,
+      urgency: formData.urgency,
+    });
     window.location.href = generateMailtoLink(formData);
   };
 
@@ -56,204 +63,184 @@ export const QuoteForm: React.FC = () => {
   };
 
   return (
-    <section id="cotizador" className="py-24 dark:bg-industrial-950 bg-slate-50 relative border-t dark:border-industrial-800 border-slate-200 transition-colors duration-200">
-      
-      {/* Decorative ambient gradient */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-96 bg-amber-accent/5 rounded-full blur-3xl pointer-events-none"></div>
+    <section id="cotizador" className="section">
+      <div className="container">
+        <div className="quote-layout">
+          <div className="quote-info">
+            <h2>Cotiza tu flete en minutos</h2>
+            <p>
+              Envía origen, destino y tipo de carga. Respondemos con disponibilidad y tarifa directa por WhatsApp Business o correo.
+            </p>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full dark:bg-industrial-800 bg-amber-500/10 text-amber-600 dark:text-amber-accent text-xs font-semibold">
-            <Calculator className="w-4 h-4" />
-            <span>COTIZACIÓN INMEDIATA</span>
+            <ul className="quote-facts">
+              <li>
+                <span>Razón social</span>
+                <strong>{COMPANY_DATA.legalName}</strong>
+              </li>
+              <li>
+                <span>RUT</span>
+                <strong className="num">{COMPANY_DATA.rut}</strong>
+              </li>
+              <li>
+                <span>Base de salidas</span>
+                <strong>
+                  {COMPANY_DATA.operationsBase.sector}, {COMPANY_DATA.operationsBase.commune}
+                </strong>
+              </li>
+              <li>
+                <span>Oficina comercial</span>
+                <strong>
+                  {COMPANY_DATA.address.street}, {COMPANY_DATA.address.commune}
+                </strong>
+              </li>
+              <li>
+                <span>Correo</span>
+                <strong>{COMPANY_DATA.contact.email}</strong>
+              </li>
+              <li>
+                <span>Lunes a viernes</span>
+                <strong className="num">08:00 a 19:00</strong>
+              </li>
+              <li>
+                <span>Sábados</span>
+                <strong className="num">08:30 a 14:00</strong>
+              </li>
+            </ul>
           </div>
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold dark:text-white text-slate-900">
-            Cotiza tu Transporte en Minutos
-          </h2>
-          <p className="text-sm sm:text-base dark:text-slate-300 text-slate-600">
-            Ingresa los datos básicos de tu traslado. Al presionar cotizar, se generará el mensaje listo para enviar directamente a nuestro <strong>WhatsApp Business</strong>.
-          </p>
-        </div>
 
-        {/* Card Form */}
-        <div className="rounded-3xl dark:bg-industrial-900 bg-white border dark:border-industrial-800 border-slate-200 shadow-2xl p-6 sm:p-10 relative">
-          
-          <form onSubmit={handleSubmit} className="space-y-6">
-            
-            {/* Cargo Type Selection Pills */}
+          <form className="quote-form" onSubmit={handleSubmit}>
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider dark:text-slate-300 text-slate-700 mb-2">
-                1. ¿Qué tipo de carga necesitas transportar?
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                {cargoOptions.map((opt) => (
-                  <button
-                    type="button"
-                    key={opt}
-                    onClick={() => setFormData({ ...formData, cargoType: opt })}
-                    className={`px-3.5 py-2.5 rounded-xl text-xs font-medium text-left border transition-all ${
-                      formData.cargoType === opt
-                        ? 'bg-amber-accent/20 border-amber-accent text-amber-dark dark:text-white font-semibold'
-                        : 'dark:bg-industrial-950 bg-slate-50 dark:border-industrial-800 border-slate-200 dark:text-slate-300 text-slate-700 hover:border-slate-300'
-                    }`}
-                  >
-                    {opt}
-                  </button>
-                ))}
+              <span className="form-label-block">Tipo de carga</span>
+              <div className="cargo-options">
+                {CARGO_OPTIONS.map((opt) => {
+                  const active = formData.cargoType === opt;
+                  return (
+                    <button
+                      type="button"
+                      key={opt}
+                      aria-pressed={active}
+                      onClick={() => setFormData({ ...formData, cargoType: opt })}
+                      className={`cargo-opt ${active ? 'cargo-opt--active' : ''}`}
+                    >
+                      {opt}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Name and Origin / Destination */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider dark:text-slate-300 text-slate-700 mb-1.5">
-                  Tu Nombre o Empresa
-                </label>
+            <div className="fields-grid">
+              <div className="field">
+                <label htmlFor="quote-name">Nombre o empresa</label>
                 <input
+                  id="quote-name"
                   type="text"
                   required
-                  placeholder="Ej: Maestranza / Juan Pérez"
+                  placeholder="Ej. Maestranza o constructora"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl dark:bg-industrial-950 bg-slate-50 border dark:border-industrial-800 border-slate-300 dark:text-white text-slate-900 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors"
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider dark:text-slate-300 text-slate-700 mb-1.5">
-                  Peso o Volumen Estimado
-                </label>
+              <div className="field">
+                <label htmlFor="quote-weight">Peso o volumen estimado</label>
                 <input
+                  id="quote-weight"
                   type="text"
-                  placeholder="Ej: 15 Ton / Contenedor 20ft"
+                  className="num"
+                  placeholder="Ej. 18 ton o 40'"
                   value={formData.estimatedWeight}
                   onChange={(e) => setFormData({ ...formData, estimatedWeight: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl dark:bg-industrial-950 bg-slate-50 border dark:border-industrial-800 border-slate-300 dark:text-white text-slate-900 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors"
                 />
               </div>
-            </div>
 
-            {/* Route Points */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider dark:text-slate-300 text-slate-700 mb-1.5">
-                  Punto de Retiro / Origen
-                </label>
+              <div className="field">
+                <label htmlFor="quote-origin">Origen / retiro</label>
                 <input
+                  id="quote-origin"
                   type="text"
                   required
-                  placeholder="Ej: La Cisterna / San Antonio"
+                  placeholder="Ej. Catemito, San Bernardo"
                   value={formData.origin}
                   onChange={(e) => setFormData({ ...formData, origin: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl dark:bg-industrial-950 bg-slate-50 border dark:border-industrial-800 border-slate-300 dark:text-white text-slate-900 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors"
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider dark:text-slate-300 text-slate-700 mb-1.5">
-                  Punto de Entrega / Destino
-                </label>
+              <div className="field">
+                <label htmlFor="quote-dest">Destino / entrega</label>
                 <input
+                  id="quote-dest"
                   type="text"
                   required
-                  placeholder="Ej: Rancagua / Copiapó"
+                  placeholder="Ej. Rancagua o San Antonio"
                   value={formData.destination}
                   onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl dark:bg-industrial-950 bg-slate-50 border dark:border-industrial-800 border-slate-300 dark:text-white text-slate-900 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors"
+                />
+              </div>
+
+              <div className="field field--full">
+                <label htmlFor="quote-details">Fecha y observaciones de carga o grúa</label>
+                <textarea
+                  id="quote-details"
+                  rows={2}
+                  placeholder="Largo de piezas, horario de grúa o requisitos de portería."
+                  value={formData.details}
+                  onChange={(e) => setFormData({ ...formData, details: e.target.value })}
                 />
               </div>
             </div>
 
-            {/* Additional details */}
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider dark:text-slate-300 text-slate-700 mb-1.5">
-                Detalles Adicionales (Fecha deseada, si requiere grúa en faena, dimensiones especiales)
-              </label>
-              <textarea
-                rows={2}
-                placeholder="Indícanos fechas estimadas de retiro, si es viga de más de 12 metros, etc."
-                value={formData.details}
-                onChange={(e) => setFormData({ ...formData, details: e.target.value })}
-                className="w-full px-4 py-3 rounded-xl dark:bg-industrial-950 bg-slate-50 border dark:border-industrial-800 border-slate-300 dark:text-white text-slate-900 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:border-amber-accent transition-colors resize-none"
-              ></textarea>
-            </div>
-
-            {/* Urgency option */}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs dark:text-slate-300 text-slate-700">
-              <span className="font-semibold uppercase tracking-wider">Urgencia:</span>
-              <label className="flex items-center gap-2 cursor-pointer">
+            <div className="urgency-row">
+              <span>Prioridad:</span>
+              <label className="urgency-option">
                 <input
                   type="radio"
                   name="urgency"
                   checked={formData.urgency === 'normal'}
                   onChange={() => setFormData({ ...formData, urgency: 'normal' })}
-                  className="accent-amber-accent"
                 />
-                <span>Normal (Programado)</span>
+                <span>Programado</span>
               </label>
-              <label className="flex items-center gap-2 cursor-pointer">
+              <label className="urgency-option">
                 <input
                   type="radio"
                   name="urgency"
                   checked={formData.urgency === 'express'}
                   onChange={() => setFormData({ ...formData, urgency: 'express' })}
-                  className="accent-amber-accent"
                 />
-                <span className="text-amber-dark dark:text-amber-accent font-semibold">Urgente / Despacho Inmediato</span>
+                <span>Urgente / inmediato</span>
               </label>
             </div>
 
-            {/* Submit CTA + Corporate Backup Options */}
-            <div className="pt-2 space-y-3">
-              <button
-                type="submit"
-                className="w-full py-4 px-4 rounded-xl bg-whatsapp-green hover:bg-whatsapp-hover text-industrial-950 font-bold text-sm sm:text-base flex items-center justify-center gap-3 transition-all duration-200 shadow-xl hover:shadow-whatsapp-green/20 hover:scale-[1.01]"
-              >
-                <MessageSquare className="w-5 h-5 fill-current" />
-                <span>Enviar Cotización a WhatsApp</span>
+            <button type="submit" className="btn btn--primary btn--full">
+              Enviar a WhatsApp
+            </button>
+
+            <div className="form-backups">
+              <button type="button" onClick={handleEmailBackup} className="btn btn--sm">
+                <Mail size={15} aria-hidden="true" />
+                <span>Enviar por correo</span>
               </button>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <button
-                  type="button"
-                  onClick={handleEmailBackup}
-                  className="py-2.5 px-4 rounded-xl dark:bg-industrial-950 bg-slate-100 hover:bg-slate-200 dark:hover:bg-industrial-800 border dark:border-industrial-700 border-slate-300 dark:text-slate-200 text-slate-800 font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
-                >
-                  <Mail className="w-4 h-4 text-orange-600 dark:text-amber-accent" />
-                  <span>Enviar por Correo</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleCopySummary}
-                  className="py-2.5 px-4 rounded-xl dark:bg-industrial-950 bg-slate-100 hover:bg-slate-200 dark:hover:bg-industrial-800 border dark:border-industrial-700 border-slate-300 dark:text-slate-200 text-slate-800 font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                      <span className="text-emerald-700 dark:text-emerald-400">¡Resumen copiado!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-4 h-4 text-blue-900 dark:text-amber-accent" />
-                      <span>Copiar Resumen</span>
-                    </>
-                  )}
-                </button>
-              </div>
+              <button type="button" onClick={handleCopySummary} className="btn btn--sm">
+                {copied ? (
+                  <>
+                    <Check size={15} aria-hidden="true" />
+                    <span>Resumen copiado</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy size={15} aria-hidden="true" />
+                    <span>Copiar resumen</span>
+                  </>
+                )}
+              </button>
             </div>
 
-            {/* Notice */}
-            <div className="flex items-center justify-center gap-2 text-xs dark:text-slate-400 text-slate-500 text-center">
-              <Info className="w-4 h-4 text-slate-400 shrink-0" />
-              <span>Respuesta habitual en menos de 30 minutos en horario laboral. Trato directo con Transportes Itineris SpA.</span>
-            </div>
-
+            <p className="form-notice">
+              Respuesta habitual en menos de 30 minutos en horario laboral. Trato directo con {COMPANY_DATA.legalName}.
+            </p>
           </form>
-
         </div>
-
       </div>
     </section>
   );

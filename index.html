@@ -1,53 +1,37 @@
 <!DOCTYPE html>
-<html lang="es-CL" class="light scroll-smooth">
+<html lang="es-CL" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./itineris-logo-icon.svg" />
     <link rel="apple-touch-icon" href="./itineris-logo-brand.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- Inline script to prevent theme flash -->
-    <script>
-      (function() {
-        try {
-          var saved = localStorage.getItem('itineris-theme');
-          if (saved === 'dark') {
-            document.documentElement.classList.add('dark');
-            document.documentElement.classList.remove('light');
-          } else {
-            document.documentElement.classList.remove('dark');
-            document.documentElement.classList.add('light');
-          }
-        } catch (e) {}
-      })();
-    </script>
 
     <!-- Primary SEO -->
-    <title>Transportes Itineris SpA | Fletes y Carga Pesada en Chile</title>
-    <meta name="description" content="Transporte de estructuras metálicas, contenedores y carga general en Santiago y todo Chile. Base en La Cisterna. Flota propia de tractocamiones y ramplas de carga pesada. Cotiza directo por WhatsApp." />
-    <meta name="keywords" content="transporte de carga chile, fletes santiago, transporte estructuras metalicas, fletes la cisterna, transporte contenedores chile, flota tractocamiones, fletes carga pesada, transportes itineris" />
+    <title>Transportes Itineris SpA | Carga Pesada y Ramplas Planas en Chile</title>
+    <meta name="description" content="Transporte de estructuras metálicas, contenedores 20' y 40' y carga pesada hasta 28 ton. Salidas desde Catemito, San Bernardo; oficina en Perú 0926, La Cisterna." />
+    <meta name="keywords" content="transporte de carga chile, fletes catemito, transporte estructuras metalicas, fletes san bernardo, fletes la cisterna, transporte contenedores chile, rampla plana 28 toneladas, transportes itineris" />
     <meta name="author" content="Transportes Itineris SpA" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://www.transportesitineris.cl/" />
-    
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.transportesitineris.cl/" />
-    <meta property="og:title" content="Transportes Itineris SpA | Transporte de Carga en Chile" />
-    <meta property="og:description" content="Movemos estructuras metálicas, contenedores y carga por carretera. Puntualidad, seguridad y facturación con RUT empresa." />
+    <meta property="og:title" content="Transportes Itineris SpA | Carga Pesada en Chile" />
+    <meta property="og:description" content="Ramplas planas de 28 ton desde Catemito, San Bernardo hacia todo Chile. Estructuras metálicas, contenedores y faenas con facturación formal." />
     <meta property="og:image" content="https://www.transportesitineris.cl/truck-steel-maestranza.jpg" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://www.transportesitineris.cl/" />
-    <meta property="twitter:title" content="Transportes Itineris SpA | Transporte de Carga en Chile" />
-    <meta property="twitter:description" content="Movemos estructuras metálicas, contenedores y carga por carretera. Cotiza directo al WhatsApp." />
+    <meta property="twitter:title" content="Transportes Itineris SpA | Carga Pesada en Chile" />
+    <meta property="twitter:description" content="Ramplas planas de 28 ton desde Catemito, San Bernardo a todo Chile. Cotiza directo por WhatsApp." />
     <meta property="twitter:image" content="https://www.transportesitineris.cl/truck-steel-maestranza.jpg" />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Red Hat family -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet" />
 
     <!-- Structured Data (Schema.org) for Google Rich Snippets & Local Search -->
     <script type="application/ld+json">
@@ -57,7 +41,7 @@
       "name": "Transportes Itineris SpA",
       "legalName": "Transportes Itineris SpA",
       "alternateName": "Transportes Itineris",
-      "description": "Transporte de estructuras metálicas, vigas de maestranza, contenedores marítimos y carga pesada por carretera en todo Chile. Flota propia de tractocamiones con rampla plana.",
+      "description": "Transporte de estructuras metálicas, vigas de maestranza, contenedores marítimos y carga pesada por carretera en todo Chile. Salidas desde Catemito, San Bernardo; oficina comercial en Perú 0926, La Cisterna.",
       "url": "https://www.transportesitineris.cl/",
       "logo": "https://www.transportesitineris.cl/logo-itineris.svg",
       "image": "https://www.transportesitineris.cl/truck-steel-maestranza.jpg",
@@ -94,9 +78,12 @@
         }
       ],
       "areaServed": [
+        "Catemito",
+        "San Bernardo",
+        "La Cisterna",
         "Región Metropolitana",
         "Valparaíso",
-        "O'Higgins",
+        "O’Higgins",
         "Chile"
       ],
       "hasOfferCatalog": {
@@ -107,7 +94,7 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Estructuras Metálicas & Vigas",
+              "name": "Estructuras metálicas y vigas",
               "description": "Traslado seguro de vigas, celosías, perfiles, galpones desarmados y piezas de maestranza a faena con cadenas Grado 70."
             }
           },
@@ -115,7 +102,7 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Transporte de Contenedores",
+              "name": "Transporte de contenedores",
               "description": "Movilización de contenedores de 20 y 40 pies con fijación twist-lock reglamentaria desde terminales, bodegas o puertos."
             }
           },
@@ -123,7 +110,7 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Cargas Generales & Fletes",
+              "name": "Cargas generales y agroindustria",
               "description": "Transporte directo punto a punto de pallets, bins agroindustriales, insumos de construcción y maquinaria liviana."
             }
           },
@@ -131,7 +118,7 @@
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Logística Industrial & Faenas",
+              "name": "Logística industrial y faenas",
               "description": "Despacho programado a parques industriales, obras viales y centros de distribución en todo Chile."
             }
           }
@@ -184,7 +171,7 @@
           "name": "¿Cuál es el tiempo de respuesta para cotizar y coordinar un flete?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En horario laboral respondemos habitualmente en menos de 30 minutos por WhatsApp o correo. Desde nuestra base en La Cisterna (con acceso directo a Ruta 5 y Vespucio Sur) coordinamos tanto viajes programados como salidas urgentes sujetas a disponibilidad de flota."
+            "text": "En horario laboral respondemos habitualmente en menos de 30 minutos por WhatsApp o correo. Desde nuestra base de salidas en Catemito, San Bernardo (acceso directo a Ruta 5 Sur) coordinamos tanto viajes programados como salidas urgentes sujetas a disponibilidad de flota."
           }
         },
         {
@@ -199,7 +186,7 @@
     }
     </script>
   </head>
-  <body class="bg-slate-50 dark:bg-industrial-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-amber-accent selection:text-industrial-950 transition-colors duration-200">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
